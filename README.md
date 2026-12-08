@@ -26,7 +26,11 @@
 
 换模型只改 `config.toml` 或项目里的 `project.toml`（`[roles.reader]` 等可覆盖预设）。若审校角色与初译同一厂商，程序会提醒。
 
-## 网页版
+## 网页版（无需部署，打开即用）
+
+网址：https://helfenlei158063-commits.github.io/co-translation-harness/ 。填入 API Key 即可使用，Key 只在浏览器里直接调用各家模型；`docs/` 目录是网页源码（纯前端，GitHub Pages 托管）。DeepSeek、Gemini、Anthropic 可直接调用，GPT 系列建议经 OpenRouter 调用。
+
+### Streamlit 版（可选）
 
 `streamlit run app.py` 打开网页工作台：侧栏配置模型名单和 API Key（也可上传 models.csv：role,provider,model,api_key），主页面依次完成原文与简报、初译与审校、人工裁决、定稿与回写。部署成公开网址见 `DEPLOY.md`。
 
