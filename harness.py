@@ -24,7 +24,7 @@ def load_project(pdir):
     segs = collections.OrderedDict()
     with open(pdir / "segments.tsv", encoding="utf-8") as f:
         for row in csv.DictReader(f, delimiter="\t"):
-            segs[str(row["id"])] = {"src": row["src"], "tgt": row.get("tgt") or ""}
+            segs[str(row["id"])] = {"src": row["src"], "tgt": row.get("tgt") or "", "group": row.get("group") or ""}
     work = pdir / "work"; work.mkdir(exist_ok=True)
     tj = work / "translations.json"
     if tj.exists():
@@ -34,7 +34,7 @@ def load_project(pdir):
     if (pdir / "termbase.csv").exists():
         with open(pdir / "termbase.csv", encoding="utf-8-sig") as f:
             tb = [(r["src"], r["tgt"], r.get("note", "")) for r in csv.DictReader(f)]
-    layout = []
+    layout = [(v["group"], k) for k, v in segs.items()] if any(v["group"] for v in segs.values()) else []
     if (pdir / "layout.tsv").exists():
         with open(pdir / "layout.tsv", encoding="utf-8") as f:
             layout = [(r["group"], str(r["id"])) for r in csv.DictReader(f, delimiter="\t")]
@@ -105,6 +105,7 @@ def cmd_translate(P, args):
 # ---------- ③ 规则检查 ----------
 def cmd_check(P, args):
     rc = dict(P["pcfg"].get("rules", {})); rc.setdefault("target_lang", P["pcfg"]["tgt_code"])
+    rc.setdefault("src_lang", P["pcfg"].get("src_code", "zh" if rc["target_lang"] == "en" else "en"))
     res = rules.check(P["segs"], rc, P["tb"])
     items = [{"id": i, "category": r, "severity": "major", "issue": m, "fix": ""} for i, r, m in res]
     (P["work"] / "review_rules.json").write_text(json.dumps(items, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -118,7 +119,7 @@ def view(P, role):
     if role == "reader":
         return [f"{i}\t{v['tgt']}" for i, v in S.items()]
     lines, g0 = [], None
-    for g, i in (P["layout"] or [("全文", i) for i in S]):
+    for g, i in (P["layout"] or [(f"第 {(n // 20) + 1} 部分", i) for n, i in enumerate(S)]):
         if g != g0: lines.append(f"## {g}"); g0 = g
         if i in S: lines.append(f"{i}\t{S[i]['src']}\t{S[i]['tgt']}")
     return lines

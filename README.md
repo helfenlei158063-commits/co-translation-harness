@@ -3,7 +3,15 @@
 本工具实现《AI 初译的介入作用、评价框架与提升路径》一文第 4 节的六环节流程：
 ① 任务简报（原文分析智能体起草，人核定）→ ② 初译智能体 → ③ 规则检查（脚本）→ ④ 三个审校智能体并行 → ⑤ 人工裁决 → ⑥ 回写。
 
-只用 Python 标准库（需 Python 3.11 及以上），不需要安装任何包。
+适用于各类文本的笔译：报告、论文、书籍、新闻等通用文本，字幕与配音稿，网页与软件界面。三类文本共用同一套流程，只在规则参数和语境核查的阅读单位上有所区别：
+
+| 文本类型 | 分段 | 语境核查智能体的阅读单位 | 额外规则 |
+|---|---|---|---|
+| 通用文本 | 按句（保留段落编号） | 段落、章节 | 数字、注号、网址、术语库、同词异译、变体词、长度比、标点 |
+| 字幕与配音 | 按句或按镜头 | 场景 | 另加每段长度上限 |
+| 网页与软件界面 | 按界面字符串 | 页面（layout.tsv） | 另加面包屑导航、邮箱域名 |
+
+命令行版只用 Python 标准库（需 Python 3.11 及以上）；网页版另需 streamlit。
 
 ## 1. 模型怎么选
 
@@ -39,7 +47,8 @@ export DASHSCOPE_API_KEY=sk-...     # 阿里云百炼（用 domestic 预设时�
 | `brief.md` | ① 任务简报：受众、用途、媒介条件、译名原则。所有智能体都会读到它 |
 | `termbase.csv` | 术语库（src,tgt,note）；初译只收到本批次出现的条目，规则检查逐条核对 |
 | `segments.tsv` | 原文分段（id, src, tgt）。tgt 为空则先初译；已有译文则直接进入审校 |
-| `layout.tsv` | 可选。（group, id）按页面或镜头排列，供语境核查智能体读取 |
+| `segments.tsv` 的 group 列 | 可选。段落、章节或场景编号，语境核查智能体按此分组通读 |
+| `layout.tsv` | 可选，网页项目用。（group, id）按页面排列；同一字符串可出现在多个页面 |
 
 ## 3. 运行
 
@@ -58,8 +67,9 @@ python harness.py run   projects/website     # 重译后再审一轮
 ## 4. 复现论文中的盲测
 
 ```bash
-python harness.py run projects/website --replay replay/website   # 用保存的审校输出离线复现，不调用 API
-python eval/score.py projects/website                             # 对照项目组标注统计检出情况（表7）
+python harness.py run projects/documentary --replay replay/documentary   # 通用文本示例：纪录片解说词初译的审校
+python harness.py run projects/website --replay replay/website           # 网页示例：用保存的审校输出离线复现，不调用 API
+python eval/score.py projects/website                                     # 对照项目组标注统计检出情况（论文表7）
 python harness.py run projects/yongle --replay replay/yongle      # 按简报重译 + 规则检查（会查出 14 世纪被改成 15 世纪）
 python tests/test_live_path.py                                    # 用本地假服务检查真实 API 调用代码
 ```

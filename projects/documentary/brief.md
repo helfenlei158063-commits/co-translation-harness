@@ -1,0 +1,5 @@
+- Purpose: English voice-over script recorded by a human voice actor over the original footage of a Chinese documentary on the Yongle Dadian.
+- Audience: English-speaking general viewers with little knowledge of Chinese history or classical books.
+- Medium: each sentence must be easy to speak and follow by ear; keep within roughly the duration of the Chinese line (about 3 English words per second); avoid stacking several numbers in one sentence.
+- Names: use established English names where they exist in English-language reference works; transliterate only when it helps, and add a few words of explanation on first mention. Keep names consistent.
+- Faithfulness: keep all facts; do not add claims that are not in the source.

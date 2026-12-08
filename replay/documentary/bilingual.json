@@ -1,0 +1,212 @@
+[
+ {
+  "id": "1",
+  "category": "fluency",
+  "severity": "",
+  "issue": "“In the 36th year of the Jiajing reign of the Ming Dynasty, w” Run-on opening; 'that year' repeats the date just given.",
+  "fix": "In 1557, the 36th year of the Ming Jiajing Emperor's reign, on a summer day,"
+ },
+ {
+  "id": "1",
+  "category": "fluency",
+  "severity": "",
+  "issue": "“the three great halls of the Forbidden City in the Ming pala” 'Forbidden City in the Ming palace' is redundant: the Forbidden City is the Ming palace.",
+  "fix": "the Three Great Halls of the Forbidden City"
+ },
+ {
+  "id": "1",
+  "category": "term_culture",
+  "severity": "",
+  "issue": "“the Wen Yuan Ge, the imperial book repository” Bare split pinyin 'Wen Yuan Ge' gives English viewers no meaning; standard form is Wenyuan Pavilion (Wenyuange).",
+  "fix": "the Wenyuan Pavilion, the imperial library"
+ },
+ {
+  "id": "1",
+  "category": "term_culture",
+  "severity": "",
+  "issue": "“issued three successive golden tablets” 金牌 here means gold-lacquered imperial tokens used to send urgent orders. 'Golden tablets' reads as solid gold plaques and does not tell the viewer these were orders.",
+  "fix": "sent three urgent orders in quick succession, each carried with a gold imperial token"
+ },
+ {
+  "id": "1",
+  "category": "fluency",
+  "severity": "",
+  "issue": "“demanding that no matter what, one book in the Wen Yuan Ge m” Clumsy, colloquial wording; 'one book' undersells a multi-volume work (一部书).",
+  "fix": "ordering that one work in the pavilion be saved at all costs"
+ },
+ {
+  "id": "1",
+  "category": "term_culture",
+  "severity": "",
+  "issue": "“was the famous Yongle Dadian” The title is given only in pinyin at first mention, with no English gloss.",
+  "fix": "was the famous Yongle Dadian, or Great Canon of the Yongle Era"
+ },
+ {
+  "id": "2",
+  "category": "term_culture",
+  "severity": "",
+  "issue": "“It was originally named Wenxian Dacheng” The original title is not glossed.",
+  "fix": "It was first titled Wenxian Dacheng (Grand Compendium of Literature)"
+ },
+ {
+  "id": "2",
+  "category": "term_culture",
+  "severity": "",
+  "issue": "“Emperor Chengzu of Ming, Zhu Di,” English documentaries normally call him the Yongle Emperor, which also explains why the title uses 'Yongle'.",
+  "fix": "Zhu Di, the Yongle Emperor,"
+ },
+ {
+  "id": "2",
+  "category": "term_culture",
+  "severity": "",
+  "issue": "“As the only prince in history who successfully seized power ” 藩王 means a regional or feudal prince enfeoffed outside the capital. A bare 'prince' loses this. 'In history' should be 'in Chinese history'.",
+  "fix": "As the only regional prince in Chinese history to seize the throne through armed revolt"
+ },
+ {
+  "id": "2",
+  "category": "term_culture",
+  "severity": "",
+  "issue": "“establish his orthodox status” 正统地位 means political legitimacy. 'Orthodox status' is a calque that suggests religion.",
+  "fix": "establish his legitimacy"
+ },
+ {
+  "id": "2",
+  "category": "fluency",
+  "severity": "",
+  "issue": "“Winning over a large group of intellectuals and compiling a ” Wordy hedge 'can be said to have been'; 'intellectuals' is anachronistic for Ming scholar-officials.",
+  "fix": "Enlisting scholars en masse to compile a monumental work was the ideal way to do so."
+ },
+ {
+  "id": "3",
+  "category": "fluency",
+  "severity": "",
+  "issue": "“arranges them according to content in classified form for re” Redundant and stiff ('according to content in classified form').",
+  "fix": "arranges them by subject for easy reference and citation"
+ },
+ {
+  "id": "3",
+  "category": "accuracy",
+  "severity": "",
+  "issue": "“It is equivalent to what is now called a database.” 相当于 here is an analogy. 'Equivalent' overstates it.",
+  "fix": "It was, in effect, a database of its day."
+ },
+ {
+  "id": "3",
+  "category": "term_culture",
+  "severity": "",
+  "issue": "“Other famous leishu in Chinese history include Yiwen Leiju, ” Titles are unglossed and not set as titles; 'Yuhai' is usually romanized 'Yu Hai'.",
+  "fix": "Other well-known leishu include the Yiwen Leiju (Classified Collection of Literature), the Taiping Yulan (Imperial Readings of the Taiping Era) and the Yu Hai (Sea of Jade)."
+ },
+ {
+  "id": "4",
+  "category": "fluency",
+  "severity": "",
+  "issue": "“can be summed up in one word: grand” 大 refers to sheer size, which is what the following points list (team, volumes, contents). 'Grand' suggests splendor rather than size.",
+  "fix": "can be summed up in one word: vast"
+ },
+ {
+  "id": "4",
+  "category": "term_culture",
+  "severity": "",
+  "issue": "“including almost all the famous intellectuals of the time” 'Intellectuals' is a modern term and anachronistic for Ming literati.",
+  "fix": "including nearly every leading scholar of the day"
+ },
+ {
+  "id": "4",
+  "category": "fluency",
+  "severity": "",
+  "issue": "“Zhu Di's monk military adviser Yao Guangxiao” The noun stack 'monk military adviser' is awkward.",
+  "fix": "Yao Guangxiao, the monk who served as Zhu Di's chief strategist"
+ },
+ {
+  "id": "4",
+  "category": "term_culture",
+  "severity": "",
+  "issue": "“marking columns, making clean copies, drawing illustrations,” 描栏 means ruling the red column lines on manuscript pages, which 'marking columns' does not convey. 圈点 means adding punctuation circles and dots.",
+  "fix": "ruling page lines, making fair copies, drawing illustrations and adding punctuation marks"
+ },
+ {
+  "id": "4",
+  "category": "fluency",
+  "severity": "",
+  "issue": "“it took six years to complete the compilation of the Yongle ” Repeats 'compilation' from the preceding clause.",
+  "fix": "the Yongle Dadian was completed after six years of work"
+ },
+ {
+  "id": "5",
+  "category": "unit_number",
+  "severity": "",
+  "issue": "“a total of 22,937 volumes, including 22,877 volumes of main ” 卷 is a textual division (juan, chapter), not a physical volume. Translating it as 'volumes' conflicts with 册 in the next clause.",
+  "fix": "22,937 juan (chapters): 22,877 of main text and 60 of table of contents"
+ },
+ {
+  "id": "5",
+  "category": "unit_number",
+  "severity": "",
+  "issue": "“bound into 11,095 books” 册 means a physical bound volume. 'Books' is the wrong unit and confusing.",
+  "fix": "bound in 11,095 volumes"
+ },
+ {
+  "id": "6",
+  "category": "fluency",
+  "severity": "",
+  "issue": "“The content contained in the Yongle Dadian is broad and prof” The calque 博大精深 reads as stock Chinglish; 'content contained' is redundant.",
+  "fix": "The Yongle Dadian's contents are remarkably wide-ranging."
+ },
+ {
+  "id": "6",
+  "category": "fluency",
+  "severity": "",
+  "issue": "“to make it convenient for the compilers to use the collectio” Wordy.",
+  "fix": "to give the compilers access to its holdings"
+ },
+ {
+  "id": "6",
+  "category": "fluency",
+  "severity": "",
+  "issue": "“collecting various books from the people to ensure the sourc” 'From the people' is a calque of 民间, meaning private collections. 'Ensure the source of books' is unidiomatic.",
+  "fix": "buying up books from private collections across the country to supply the project"
+ },
+ {
+  "id": "6",
+  "category": "fluency",
+  "severity": "",
+  "issue": "“seven to eight thousand kinds of ancient books” 种 used of books means titles. 'Kinds of books' is a calque.",
+  "fix": "some 7,000 to 8,000 ancient titles"
+ },
+ {
+  "id": "6",
+  "category": "term_culture",
+  "severity": "",
+  "issue": "“opera” 戏曲 means traditional Chinese drama (zaju, nanxi). 'Opera' alone suggests Western opera.",
+  "fix": "traditional drama"
+ },
+ {
+  "id": "6",
+  "category": "fluency",
+  "severity": "",
+  "issue": "“preserving almost all documentary records from China before ” 'Documentary records from China' is stiff.",
+  "fix": "preserving nearly every Chinese text written before the 14th century"
+ },
+ {
+  "id": "7",
+  "category": "term_culture",
+  "severity": "",
+  "issue": "“called the Yongle original” 永乐正本 is a proper name. Lowercase 'original' reads as a description.",
+  "fix": "known as the Yongle Original (Yongle zhengben)"
+ },
+ {
+  "id": "7",
+  "category": "term_culture",
+  "severity": "",
+  "issue": "“placed in the Wen Lou, namely the Wen Yuan Ge” Unglossed pinyin; 'namely' is stiff.",
+  "fix": "housed in the Wenlou, the Beijing Wenyuan Pavilion"
+ },
+ {
+  "id": "7",
+  "category": "fluency",
+  "severity": "",
+  "issue": "“which led to the scene of ordering people to rescue the Yong” Awkward nominal construction ('the scene of ordering people'); 'with all their might' is clumsy.",
+  "fix": "which is why, when the Forbidden City caught fire, he ordered that the Yongle Dadian be saved at all costs"
+ }
+]

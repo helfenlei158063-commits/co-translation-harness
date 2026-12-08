@@ -36,13 +36,14 @@ def read_upload(f):
     return data.decode("utf-8-sig", "ignore")
 
 def segment(text, mode):
-    lines = [l.strip() for l in text.splitlines() if l.strip()]
-    if mode == "按句":
-        out = []
-        for l in lines:
-            out += [x.strip() for x in re.split(r"(?<=[。！？!?；;])|(?<=[.!?])\s+(?=[A-Z“\"])", l) if x and x.strip()]
-        return out
-    return lines
+    """返回 [(原文片段, 所属段落)]。按句切分时保留段落编号，供语境核查智能体按段落阅读。"""
+    paras = [l.strip() for l in text.splitlines() if l.strip()]
+    if mode == "按段":
+        return [(p, f"第 {k} 段") for k, p in enumerate(paras, 1)]
+    out = []
+    for k, p in enumerate(paras, 1):
+        out += [(x.strip(), f"第 {k} 段") for x in re.split(r"(?<=[。！？!?；;])|(?<=[.!?])\s+(?=[A-Z“\"])", p) if x and x.strip()]
+    return out
 
 def project_dir():
     return S.dir / "project"
@@ -50,8 +51,8 @@ def project_dir():
 def write_project(segs, brief, terms, layout, preset, src, tgt, rules_cfg):
     p = project_dir(); work = p / "work"; p.mkdir(exist_ok=True); work.mkdir(exist_ok=True)
     with open(p / "segments.tsv", "w", encoding="utf-8", newline="") as f:
-        w = csv.writer(f, delimiter="\t", lineterminator="\n"); w.writerow(["id", "src", "tgt"])
-        for i, (s_, t_) in enumerate(segs, 1): w.writerow([i, s_.replace("\t", " "), (t_ or "").replace("\t", " ")])
+        w = csv.writer(f, delimiter="\t", lineterminator="\n"); w.writerow(["id", "src", "tgt", "group"])
+        for i, (s_, t_, g_) in enumerate(segs, 1): w.writerow([i, s_.replace("\t", " "), (t_ or "").replace("\t", " "), g_])
     (p / "brief.md").write_text(brief, encoding="utf-8")
     with open(p / "termbase.csv", "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f); w.writerow(["src", "tgt", "note"])
@@ -59,7 +60,7 @@ def write_project(segs, brief, terms, layout, preset, src, tgt, rules_cfg):
             if r.get("src"): w.writerow([r.get("src", ""), r.get("tgt", ""), r.get("note", "") or ""])
     if layout: (p / "layout.tsv").write_text(layout, encoding="utf-8")
     rl = "\n".join(f"{k} = {json.dumps(v, ensure_ascii=False)}" for k, v in rules_cfg.items())
-    (p / "project.toml").write_text(f'preset = "{preset}"\nsrc_lang = "{LANGS[src][0]}"\ntgt_lang = "{LANGS[tgt][0]}"\ntgt_code = "{LANGS[tgt][1]}"\n\n[rules]\n{rl}\n', encoding="utf-8")
+    (p / "project.toml").write_text(f'preset = "{preset}"\nsrc_lang = "{LANGS[src][0]}"\ntgt_lang = "{LANGS[tgt][0]}"\ntgt_code = "{LANGS[tgt][1]}"\nsrc_code = "{LANGS[src][1]}"\n\n[rules]\n{rl}\n', encoding="utf-8")
 
 def load_P():
     P = harness.load_project(project_dir())
@@ -85,7 +86,8 @@ def read_work(name):
 # ---------------- 侧栏：模式、模型名单、API Key ----------------
 with st.sidebar:
     st.header("模型名单")
-    mode = st.radio("使用方式", ["演示：学院网站盲测数据（无需 API Key）", "我的项目"], key="mode")
+    mode = st.radio("使用方式", ["我的项目", "演示一：纪录片解说词（通用文本，无需 API Key）",
+                               "演示二：学院网站英文版（网页本地化，无需 API Key）"], key="mode")
     preset = st.selectbox("预设", list(CFG["presets"]), index=0,
                           help="zh2en 汉译英；en2zh 英译汉；domestic 只用国内可直连的服务")
     base = dict(CFG["presets"][preset]); base.setdefault("analyst", base["context"])
@@ -115,48 +117,58 @@ st.title("多智能体协作翻译工作台")
 st.caption("① 任务简报 → ② 初译 → ③ 规则检查 → ④ 三个审校智能体并行 → ⑤ 人工裁决 → ⑥ 回写。智能体只负责标出问题，是否修改由译者决定。")
 
 demo = mode.startswith("演示")
-S.replay = str(ROOT / "replay/website") if demo else None
+DEMO = {"演示一": ("documentary", "《永乐大典》纪录片解说词 7 段，GPT-6.1 Sol 初译。双语审校与目标观众两个智能体的意见为论文盲测时保存的输出。"),
+        "演示二": ("website", "北京师范大学外国语言文学学院英文站 563 条终稿文本。三个审校智能体的意见为论文盲测时保存的输出。")}
+demo_key = mode[:3] if demo else None
+S.replay = str(ROOT / "replay" / DEMO[demo_key][0]) if demo else None
 tabs = st.tabs(["① 原文与简报", "②③④ 初译与审校", "⑤ 人工裁决", "⑥ 定稿与回写"])
 
 # ---------------- ① 原文与简报 ----------------
 with tabs[0]:
     if demo:
-        st.info("演示数据：北京师范大学外国语言文学学院英文站 563 条终稿文本。审校意见为论文盲测时保存的智能体输出，不调用 API。")
+        st.info("演示数据：" + DEMO[demo_key][1] + "回放保存的结果，不调用 API。")
         if st.button("载入演示项目", type="primary"):
             shutil.rmtree(project_dir(), ignore_errors=True)
-            shutil.copytree(ROOT / "projects/website", project_dir()); S.log = ""
+            shutil.copytree(ROOT / "projects" / DEMO[demo_key][0], project_dir()); S.log = ""
             st.success("已载入，请到“②③④ 初译与审校”运行。")
     else:
-        c1, c2, c3 = st.columns(3)
+        c0, c1, c2, c3 = st.columns(4)
+        ttype = c0.selectbox("文本类型", ["通用文本（报告、论文、书籍、新闻）", "字幕与配音", "网页与软件界面"])
         src = c1.selectbox("原文语言", list(LANGS), index=0)
         tgt = c2.selectbox("译文语言", list(LANGS), index=1)
-        segmode = c3.selectbox("分段方式", ["按行", "按句"])
+        segmode = c3.selectbox("分段方式", ["按句", "按段"], help="按句切分时保留段落编号，语境核查智能体按段落通读")
         f = st.file_uploader("上传原文（TXT、DOCX、PDF；或 TSV：id、src、tgt 三列，已有译文时直接审校）", type=["txt", "docx", "pdf", "tsv"])
         pasted = st.text_area("或粘贴原文", height=180)
         text = read_upload(f) if f else pasted
         segs = []
         if f and f.name.lower().endswith(".tsv"):
             rows = list(csv.DictReader(io.StringIO(text), delimiter="\t"))
-            segs = [(r["src"], r.get("tgt", "")) for r in rows]
+            segs = [(r["src"], r.get("tgt", ""), r.get("group", "")) for r in rows]
         elif text.strip():
-            segs = [(s_, "") for s_ in segment(text, segmode)]
+            segs = [(s_, "", g_) for s_, g_ in segment(text, segmode)]
         st.write(f"共 {len(segs)} 段")
-        lay = st.file_uploader("可选：页面或镜头结构 layout.tsv（group、id 两列），供语境核查智能体使用", type=["tsv"])
+        lay = None
+        if ttype.startswith("网页"):
+            lay = st.file_uploader("可选：页面结构 layout.tsv（group、id 两列），供语境核查智能体按页面阅读", type=["tsv"])
         if "brief" not in S: S.brief = ""
         if st.button("① 原文分析，生成任务简报草稿", disabled=not segs):
-            write_project(segs, "", [], None, preset, src, tgt, {"target_lang": LANGS[tgt][1]})
+            write_project(segs, "", [], None, preset, src, tgt, {"target_lang": LANGS[tgt][1], "src_lang": LANGS[src][1]})
             S.brief = call(harness.cmd_analyze) or S.brief
         S.brief = st.text_area("任务简报（受众、用途、媒介条件、译名原则；请核改后再进入下一步）", S.brief, height=260)
         st.write("术语库")
         terms = st.data_editor([{"src": "", "tgt": "", "note": ""}], num_rows="dynamic", key="terms")
-        st.write("规则参数")
-        r1, r2 = st.columns(2)
-        domains = r1.text_input("邮箱域名白名单（逗号分隔）", "")
-        variants = r2.text_input("变体词组（如 Centre/Center; Programme/Program）", "Centre/Center; Programme/Program")
+        with st.expander("规则参数（可不改）"):
+            r1, r2, r3 = st.columns(3)
+            variants = r1.text_input("变体词组，全文应统一", "Centre/Center; Programme/Program; organisation/organization")
+            domains = r2.text_input("邮箱域名白名单（逗号分隔）", "")
+            maxc = r3.number_input("每段译文长度上限（字幕与配音用；英文按词，中文按字；0 为不限）", 0, 1000,
+                                   110 if ttype.startswith("字幕") else 0)
         if st.button("保存项目", type="primary", disabled=not (segs and S.brief.strip())):
-            rules_cfg = {"target_lang": LANGS[tgt][1], "breadcrumb_prefix": "»",
+            rules_cfg = {"target_lang": LANGS[tgt][1], "src_lang": LANGS[src][1],
                          "email_domains": [d.strip() for d in domains.split(",") if d.strip()],
                          "variant_groups": [[w.strip() for w in g.split("/")] for g in variants.split(";") if "/" in g]}
+            if ttype.startswith("网页"): rules_cfg.update(breadcrumb_prefix="»", min_ratio=0.3)
+            if maxc: rules_cfg["max_chars"] = int(maxc)
             write_project(segs, S.brief, terms, lay.getvalue().decode("utf-8") if lay else None,
                           preset, src, tgt, rules_cfg)
             st.success("项目已保存，请到“②③④ 初译与审校”运行。")

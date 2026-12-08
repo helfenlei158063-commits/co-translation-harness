@@ -1,0 +1,212 @@
+[
+ {
+  "id": "1",
+  "category": "number_density",
+  "severity": "",
+  "issue": "“In the 36th year of the Jiajing reign of the Ming Dynasty, w” The date is given twice, once as a reign year and once as 1557, before the sentence gets going. A listener can't hold the reign-year system, and 'of that year' repeats itself.",
+  "fix": "In the summer of 1557, during the reign of the Ming emperor Jiajing,"
+ },
+ {
+  "id": "1",
+  "category": "unidiomatic",
+  "severity": "",
+  "issue": "“the three great halls of the Forbidden City in the Ming pala” 'The Forbidden City' and 'the Ming palace' are the same place, so the phrase repeats itself.",
+  "fix": "the three great halls of the Forbidden City suddenly caught fire"
+ },
+ {
+  "id": "1",
+  "category": "name_or_term",
+  "severity": "",
+  "issue": "“Wen Yuan Ge, the imperial book repository” An untranslated transliteration that recurs five times. English sources usually write it as one word (Wenyuan Ge) or call it the Wenyuan Pavilion or the Hall of Literary Profundity. 'Book repository' is stiff.",
+  "fix": "Use 'the Wenyuan Pavilion, the imperial library' on first mention, then 'the imperial library'."
+ },
+ {
+  "id": "1",
+  "category": "misleading",
+  "severity": "",
+  "issue": "“the Jiajing Emperor issued three successive golden tablets” 'Golden tablets' is a literal rendering of the urgent-order tokens. Viewers will picture actual gold plaques.",
+  "fix": "the Jiajing Emperor sent out three urgent orders, one after another"
+ },
+ {
+  "id": "1",
+  "category": "unidiomatic",
+  "severity": "",
+  "issue": "“demanding that no matter what, one book in the Wen Yuan Ge m” Clumsy word order and a repeat of the pavilion name.",
+  "fix": "demanding that one book be saved at all costs"
+ },
+ {
+  "id": "1",
+  "category": "unexplained_transliteration",
+  "severity": "",
+  "issue": "“was the famous Yongle Dadian” This is the payoff of the opening, but the title is given in pinyin only. English-language sources commonly call it the Yongle Encyclopedia. It is also not 'famous' to this audience.",
+  "fix": "was the Yongle Encyclopedia, the Yongle Dadian. Use 'the Yongle Encyclopedia' (or 'the Encyclopedia') from then on."
+ },
+ {
+  "id": "2",
+  "category": "unexplained_transliteration",
+  "severity": "",
+  "issue": "“It was originally named Wenxian Dacheng” A second pinyin title in the same breath adds nothing for the ear.",
+  "fix": "Translate it ('It was first called the Great Compendium of Literature') or cut it."
+ },
+ {
+  "id": "2",
+  "category": "name_or_term",
+  "severity": "",
+  "issue": "“Emperor Chengzu of Ming, Zhu Di, named the book after his re” One man gets three names (Chengzu, Zhu Di, and implicitly Yongle). English sources mostly call him the Yongle Emperor, and the script never connects 'Yongle' to him.",
+  "fix": "The emperor Zhu Di, known as the Yongle Emperor, named the book after his own reign, Yongle,"
+ },
+ {
+  "id": "2",
+  "category": "misleading",
+  "severity": "",
+  "issue": "“As the only prince in history who successfully seized power ” An absolute claim that viewers will hear as 'the only usurper in all of history', which is false. The phrase is also long and front-loaded.",
+  "fix": "Zhu Di had taken the throne by force, rebelling against his nephew, the reigning emperor."
+ },
+ {
+  "id": "2",
+  "category": "unidiomatic",
+  "severity": "",
+  "issue": "“urgently needed to establish his orthodox status after ascen” 'Orthodox status' is translationese.",
+  "fix": "badly needed to prove he was a legitimate ruler"
+ },
+ {
+  "id": "2",
+  "category": "unidiomatic",
+  "severity": "",
+  "issue": "“Winning over a large group of intellectuals and compiling a ” 'Can be said to have been' is stiff and hedges for no reason.",
+  "fix": "Winning over the scholars and sponsoring a monumental book was the ideal way to do it."
+ },
+ {
+  "id": "3",
+  "category": "unexplained_transliteration",
+  "severity": "",
+  "issue": "“The Yongle Dadian is a leishu. A leishu is a reference work ” An unfamiliar pinyin term followed by a long, abstract definition that no one can follow by ear. The term isn't needed at all.",
+  "fix": "It belongs to a Chinese genre of reference book that gathers passages from earlier writings and sorts them by topic, so they can be looked up and quoted."
+ },
+ {
+  "id": "3",
+  "category": "misleading",
+  "severity": "",
+  "issue": "“It is equivalent to what is now called a database.” 'Equivalent' overstates the comparison.",
+  "fix": "Think of it as a database for its age."
+ },
+ {
+  "id": "3",
+  "category": "unexplained_transliteration",
+  "severity": "",
+  "issue": "“Other famous leishu in Chinese history include Yiwen Leiju, ” Three untranslated titles in a row. They mean nothing to the viewer and are hard to voice.",
+  "fix": "Cut the sentence, or say 'China had compiled such works for centuries before.'"
+ },
+ {
+  "id": "3",
+  "category": "too_long_to_voice",
+  "severity": "",
+  "issue": "“He wanted to collect all materials from the classics, histor” Over 40 words, a nine-item list, and two trailing clauses. 'Belles-lettres' is odd in narration, and 'from successive dynasties' is translationese.",
+  "fix": "He wanted everything written since the dawn of Chinese writing, from classics and history to astronomy, medicine and mathematics, gathered into one book unlike any before it."
+ },
+ {
+  "id": "4",
+  "category": "unidiomatic",
+  "severity": "",
+  "issue": "“The characteristic of the Yongle Dadian can be summed up in ” Translationese, and 'grand' falls flat as the punchline.",
+  "fix": "In a word, the Yongle Encyclopedia was colossal."
+ },
+ {
+  "id": "4",
+  "category": "name_or_term",
+  "severity": "",
+  "issue": "“2,169 people participated in the compilation of the Dadian” The bare short form 'the Dadian' appears here and again later without being introduced.",
+  "fix": "more than two thousand scholars worked on the Encyclopedia"
+ },
+ {
+  "id": "4",
+  "category": "too_long_to_voice",
+  "severity": "",
+  "issue": "“including almost all the famous intellectuals of the time, s” Two unfamiliar names, two titles and a nickname packed into one clause. The listener loses track.",
+  "fix": "Split it: 'Among them were the leading scholar-official Xie Jin, and Yao Guangxiao, a Buddhist monk who had been Zhu Di's chief strategist, nicknamed the Black-Robed Chancellor.'"
+ },
+ {
+  "id": "4",
+  "category": "unidiomatic",
+  "severity": "",
+  "issue": "“the people involved in marking columns, making clean copies,” 'Marking columns' is unclear (it means ruling the page grids). 'Punctuating' is opaque to viewers who don't know classical texts were unpunctuated.",
+  "fix": "Still more people were brought in to rule the pages, copy out the text by hand, draw the illustrations and mark up the text."
+ },
+ {
+  "id": "4",
+  "category": "unidiomatic",
+  "severity": "",
+  "issue": "“Through the joint efforts of these people, it took six years” Wordy translationese.",
+  "fix": "Together, they finished the work in about six years."
+ },
+ {
+  "id": "5",
+  "category": "number_density",
+  "severity": "",
+  "issue": "“with a total of 22,937 volumes, including 22,877 volumes of ” Four large, near-identical numbers in one breath, impossible to follow by ear. Using 'volumes' for chapters and 'books' for bound volumes is also confusing. English sources usually give 22,877 (or 22,937) chapters in 11,095 volumes.",
+  "fix": "It ran to nearly 23,000 chapters, bound in more than 11,000 volumes, about 370 million Chinese characters in all."
+ },
+ {
+  "id": "5",
+  "category": "unexplained_transliteration",
+  "severity": "",
+  "issue": "“Even the Gujin Tushu Jicheng, the largest leishu compiled in” A long pinyin title plus 'leishu' again. 'Qing Dynasty' is not placed in time.",
+  "fix": "Even the biggest such work of the later Qing dynasty, the Complete Collection of Illustrations and Writings, was less than half its size."
+ },
+ {
+  "id": "6",
+  "category": "unidiomatic",
+  "severity": "",
+  "issue": "“The content contained in the Yongle Dadian is broad and prof” Translationese and a stock phrase ('content contained', 'broad and profound').",
+  "fix": "Its range was staggering."
+ },
+ {
+  "id": "6",
+  "category": "unidiomatic",
+  "severity": "",
+  "issue": "“Zhu Di spared no expense in collecting various books from th” 'From the people' and 'ensure the source of books' are translationese.",
+  "fix": "Zhu Di also spent lavishly buying up books from private collections across the country."
+ },
+ {
+  "id": "6",
+  "category": "unidiomatic",
+  "severity": "",
+  "issue": "“selected and preserved as many as seven to eight thousand ki” 'Kinds of books' is translationese.",
+  "fix": "preserved some seven to eight thousand earlier books"
+ },
+ {
+  "id": "6",
+  "category": "too_long_to_voice",
+  "severity": "",
+  "issue": "“In addition to the classics, histories, philosophical works,” Over 45 words with an eleven-item list. 'Opera' is anachronistic (it means drama). 'Miscellaneous histories' is opaque. The list also repeats the one from the third paragraph.",
+  "fix": "Beyond the classics and histories, it took in Buddhist and Daoist texts, plays, fiction, medicine and the crafts. Together, almost the entire written record of China up to the 1300s."
+ },
+ {
+  "id": "6",
+  "category": "misleading",
+  "severity": "",
+  "issue": "“preserving almost all documentary records from China before ” Presented as fact, 'almost all documentary records' overclaims. 'Before the 14th century' suggests the 1300s are excluded, although the work drew on them.",
+  "fix": "a vast share of China's written heritage up to the 1300s"
+ },
+ {
+  "id": "7",
+  "category": "name_or_term",
+  "severity": "",
+  "issue": "“only one copy was made, called the Yongle original, and it w” 'Yongle original' is an unexplained label, and 'only one copy was made' is ambiguous. Two different Wen Yuan Ge buildings (Nanjing and Beijing) will confuse viewers.",
+  "fix": "Only a single handwritten set existed. It was kept in the imperial library in Nanjing, then the capital."
+ },
+ {
+  "id": "7",
+  "category": "name_or_term",
+  "severity": "",
+  "issue": "“placed in the Wen Lou, namely the Wen Yuan Ge” Yet another name for the same place, and 'namely' is stiff.",
+  "fix": "and placed in the imperial library there"
+ },
+ {
+  "id": "7",
+  "category": "unidiomatic",
+  "severity": "",
+  "issue": "“The later Jiajing Emperor was extremely fond of this set of ” Translationese ('led to the scene of', 'with all their might'). Long, and it repeats the name.",
+  "fix": "More than a century later, the Jiajing Emperor treasured it, which is why, as the palace burned, he ordered it saved at any cost."
+ }
+]

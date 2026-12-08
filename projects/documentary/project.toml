@@ -1,0 +1,10 @@
+preset = "zh2en"
+src_lang = "Chinese"
+tgt_lang = "English"
+tgt_code = "en"
+src_code = "zh"
+text_type = "配音/字幕"
+
+[rules]
+target_lang = "en"
+max_chars = 110          # 配音稿：每段英文不超过 110 词（按画面时长换算，可调整）

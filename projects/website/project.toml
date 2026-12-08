@@ -6,5 +6,6 @@ tgt_code = "en"
 [rules]
 target_lang = "en"
 breadcrumb_prefix = "»"
+min_ratio = 0.3          # 网页标题常有意压缩，阈值放宽
 email_domains = ["bnu.edu.cn", "mail.bnu.edu.cn"]
 variant_groups = [["Centre", "Center"], ["Programme", "Program"], ["Organisation", "Organization"]]
