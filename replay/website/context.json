@@ -1,0 +1,653 @@
+[
+ {
+  "id": 44,
+  "page": "djgh/ejjdh/index.htm",
+  "category": "breadcrumb",
+  "issue": "Breadcrumb current-section label is rendered as the parent section name instead of the current section (source names the sub-section).",
+  "fix": "» Faculty Congress"
+ },
+ {
+  "id": 54,
+  "page": "djgh/jgzj/index.htm",
+  "category": "breadcrumb",
+  "issue": "Breadcrumb current-section label is rendered as the parent section name instead of the current section (source names the sub-section).",
+  "fix": "» Faculty Home"
+ },
+ {
+  "id": 56,
+  "page": "djgh/zbfc/index.htm",
+  "category": "breadcrumb",
+  "issue": "Breadcrumb current-section label is rendered as the parent section name instead of the current section (source names the sub-section).",
+  "fix": "» Branch Highlights"
+ },
+ {
+  "id": 57,
+  "page": "djgh/zthd/index.htm",
+  "category": "breadcrumb",
+  "issue": "Breadcrumb current-section label is rendered as the parent section name instead of the current section (source names the sub-section).",
+  "fix": "» Special Events"
+ },
+ {
+  "id": 58,
+  "page": "gjjl/jlgk/index.htm",
+  "category": "breadcrumb",
+  "issue": "Breadcrumb current-section label is rendered as the parent section name instead of the current section (source names the sub-section).",
+  "fix": "» Overview"
+ },
+ {
+  "id": 59,
+  "page": "gjjl/jscg/index.htm",
+  "category": "breadcrumb",
+  "issue": "Breadcrumb current-section label is rendered as the parent section name instead of the current section (source names the sub-section).",
+  "fix": "» Faculty Abroad"
+ },
+ {
+  "id": 60,
+  "page": "gjjl/lhpy/index.htm",
+  "category": "breadcrumb",
+  "issue": "Breadcrumb current-section label is rendered as the parent section name instead of the current section (source names the sub-section).",
+  "fix": "» Joint Programs"
+ },
+ {
+  "id": 61,
+  "page": "gjjl/xspc/index.htm",
+  "category": "breadcrumb",
+  "issue": "Breadcrumb current-section label is rendered as the parent section name instead of the current section (source names the sub-section).",
+  "fix": "» Student Exchange"
+ },
+ {
+  "id": 134,
+  "page": "kxyj/kycg/index.htm",
+  "category": "breadcrumb",
+  "issue": "Breadcrumb current-section label is rendered as the parent section name instead of the current section (source names the sub-section).",
+  "fix": "» Research Output"
+ },
+ {
+  "id": 141,
+  "page": "kxyj/kypt/index.htm",
+  "category": "breadcrumb",
+  "issue": "Breadcrumb current-section label is rendered as the parent section name instead of the current section (source names the sub-section).",
+  "fix": "» Research Platforms"
+ },
+ {
+  "id": 150,
+  "page": "kxyj/kytd/index.htm",
+  "category": "breadcrumb",
+  "issue": "Breadcrumb current-section label is rendered as the parent section name instead of the current section (source names the sub-section).",
+  "fix": "» Research Teams"
+ },
+ {
+  "id": 156,
+  "page": "kxyj/xsdt/index.htm",
+  "category": "breadcrumb",
+  "issue": "Breadcrumb current-section label is rendered as the parent section name instead of the current section (source names the sub-section).",
+  "fix": "» Academic Events"
+ },
+ {
+  "id": 175,
+  "page": "kxyj/xsqk/index.htm",
+  "category": "breadcrumb",
+  "issue": "Breadcrumb current-section label is rendered as the parent section name instead of the current section (source names the sub-section).",
+  "fix": "» Academic Journals"
+ },
+ {
+  "id": 180,
+  "page": "rcpy/bkspy/index.htm",
+  "category": "breadcrumb",
+  "issue": "Breadcrumb current-section label is rendered as the parent section name instead of the current section (source names the sub-section).",
+  "fix": "» Undergraduate Education"
+ },
+ {
+  "id": 182,
+  "page": "rcpy/yjspy/index.htm",
+  "category": "breadcrumb",
+  "issue": "Breadcrumb current-section label is rendered as the parent section name instead of the current section (source names the sub-section).",
+  "fix": "» Graduate Education"
+ },
+ {
+  "id": 183,
+  "page": "szdw/kzjs/index.htm",
+  "category": "breadcrumb",
+  "issue": "Breadcrumb current-section label is rendered as the parent section name instead of the current section (source names the sub-section).",
+  "fix": "» Visiting Faculty"
+ },
+ {
+  "id": 191,
+  "page": "szdw/zrjs/index.htm",
+  "category": "breadcrumb",
+  "issue": "Breadcrumb current-section label is rendered as the parent section name instead of the current section (source names the sub-section).",
+  "fix": "» Full-time Faculty"
+ },
+ {
+  "id": 268,
+  "page": "szdw/zzbsh/index.htm",
+  "category": "breadcrumb",
+  "issue": "Breadcrumb current-section label is rendered as the parent section name instead of the current section (source names the sub-section).",
+  "fix": "» Postdoctoral Fellows"
+ },
+ {
+  "id": 273,
+  "page": "xwgg/tzgg/index.htm",
+  "category": "breadcrumb",
+  "issue": "Breadcrumb current-section label is rendered as the parent section name instead of the current section (source names the sub-section).",
+  "fix": "» Notices"
+ },
+ {
+  "id": 289,
+  "page": "xwgg/xwdt/index.htm",
+  "category": "breadcrumb",
+  "issue": "Breadcrumb current-section label is rendered as the parent section name instead of the current section (source names the sub-section).",
+  "fix": "» News"
+ },
+ {
+  "id": 392,
+  "page": "xyfc/qxbc/index.htm",
+  "category": "breadcrumb",
+  "issue": "Breadcrumb current-section label is rendered as the parent section name instead of the current section (source names the sub-section).",
+  "fix": "» Distinguished Alumni"
+ },
+ {
+  "id": 393,
+  "page": "xyfc/wyww/index.htm",
+  "category": "breadcrumb",
+  "issue": "Breadcrumb current-section label is rendered as the parent section name instead of the current section (source names the sub-section).",
+  "fix": "» My SFLL"
+ },
+ {
+  "id": 394,
+  "page": "xyfc/xyfhzc/index.htm",
+  "category": "breadcrumb",
+  "issue": "Breadcrumb current-section label is rendered as the parent section name instead of the current section (source names the sub-section).",
+  "fix": "» Alumni Charter"
+ },
+ {
+  "id": 395,
+  "page": "xyfc/xyjj/index.htm",
+  "category": "breadcrumb",
+  "issue": "Breadcrumb current-section label is rendered as the parent section name instead of the current section (source names the sub-section).",
+  "fix": "» Alumni Fund"
+ },
+ {
+  "id": 396,
+  "page": "xygk/xylc/index.htm",
+  "category": "breadcrumb",
+  "issue": "Breadcrumb current-section label is rendered as the parent section name instead of the current section (source names the sub-section).",
+  "fix": "» History"
+ },
+ {
+  "id": 405,
+  "page": "xygk/xyld/index.htm",
+  "category": "breadcrumb",
+  "issue": "Breadcrumb current-section label is rendered as the parent section name instead of the current section (source names the sub-section).",
+  "fix": "» Leadership"
+ },
+ {
+  "id": 420,
+  "page": "xygk/yczc/index.htm",
+  "category": "breadcrumb",
+  "issue": "Breadcrumb current-section label is rendered as the parent section name instead of the current section (source names the sub-section).",
+  "fix": "» Dean's Message"
+ },
+ {
+  "id": 424,
+  "page": "xygk/zzjg/index.htm",
+  "category": "breadcrumb",
+  "issue": "Breadcrumb current-section label is rendered as the parent section name instead of the current section (source names the sub-section).",
+  "fix": "» Organization"
+ },
+ {
+  "id": 552,
+  "page": "zsjy/jypx/index.htm",
+  "category": "breadcrumb",
+  "issue": "Breadcrumb current-section label is rendered as the parent section name instead of the current section (source names the sub-section).",
+  "fix": "» Training"
+ },
+ {
+  "id": 553,
+  "page": "zsjy/jyzd/index.htm",
+  "category": "breadcrumb",
+  "issue": "Breadcrumb current-section label is rendered as the parent section name instead of the current section (source names the sub-section).",
+  "fix": "» Career Guidance"
+ },
+ {
+  "id": 554,
+  "page": "zsjy/zszn/index.htm",
+  "category": "breadcrumb",
+  "issue": "Breadcrumb current-section label is rendered as the parent section name instead of the current section (source names the sub-section).",
+  "fix": "» Admissions Guide"
+ },
+ {
+  "id": 76,
+  "page": "index.htm",
+  "category": "fragment",
+  "issue": "'通' is the first half of 通知公告 (Notices) split across a layout box; English 'Academic Events' does not correspond.",
+  "fix": "Render 76+77 together as 'Notices' (e.g. 76 'No-'/'' and 77 'tices', or 76 'Notices' and 77 empty)."
+ },
+ {
+  "id": 77,
+  "page": "index.htm",
+  "category": "fragment",
+  "issue": "'公告' is the second half of 通知公告; English 'Research Output' is a different section.",
+  "fix": "Make 76/77 jointly read 'Notices'."
+ },
+ {
+  "id": 127,
+  "page": "index.htm",
+  "category": "fragment",
+  "issue": "'学院' is the first part of image-split heading 学院风采; English 'SchoolHighlights' merges words and duplicates the second fragment.",
+  "fix": "'School' (with 128 supplying 'Highlights')."
+ },
+ {
+  "id": 128,
+  "page": "index.htm",
+  "category": "fragment",
+  "issue": "'采' is the tail of 学院风采; English 'LinksConnect' is unrelated garbage.",
+  "fix": "'Highlights' (paired with 127 'School')."
+ },
+ {
+  "id": 559,
+  "page": "index.htm",
+  "category": "cross_page_inconsistency",
+  "issue": "新闻动态 heading rendered 'Latest Events'; the same unit is 'News' elsewhere (id 271, xwgg/xwdt) and clashes with 'Academic Events'.",
+  "fix": "'News'"
+ },
+ {
+  "id": 101,
+  "page": "index.htm",
+  "category": "fragment",
+  "issue": "Box-split label 俄罗斯研究/中心; 'Russian'+'Studies' gives 'Russian Studies', dropping 'Centre'.",
+  "fix": "Render the pair as 'Centre for' / 'Russian Studies' or similar so the joined text reads 'Centre for Russian Studies' (cf. id 142)."
+ },
+ {
+  "id": 102,
+  "page": "index.htm",
+  "category": "fragment",
+  "issue": "Shared fragment 中心 ('centre') rendered 'Studies'; it is reused after MTI教育 and 外语课程教材研究与评估, producing 'MTI Studies' and 'Curriculum & Studies'.",
+  "fix": "Translate 中心 as 'Centre' and restructure the paired fragments accordingly (e.g. 'MTI Education' + 'Centre')."
+ },
+ {
+  "id": 103,
+  "page": "index.htm",
+  "category": "fragment",
+  "issue": "功能语言学/研究中心 split; 'Functional'+'Linguistics' loses 'Research Centre'.",
+  "fix": "'Centre for Functional' + 'Linguistics' (cf. id 143)."
+ },
+ {
+  "id": 104,
+  "page": "index.htm",
+  "category": "fragment",
+  "issue": "研究中心 rendered 'Linguistics' — content shifted from the previous box.",
+  "fix": "Align with 103 so the joined label reads 'Centre for Functional Linguistics'."
+ },
+ {
+  "id": 105,
+  "page": "index.htm",
+  "category": "fragment",
+  "issue": "Full name 东亚文化比较研究中心 rendered only 'East Asian'.",
+  "fix": "'Centre for Comparative East Asian Cultural Studies'"
+ },
+ {
+  "id": 106,
+  "page": "index.htm",
+  "category": "fragment",
+  "issue": "MTI教育 + 中心 renders as 'MTI Studies'.",
+  "fix": "'MTI Education' (with 102 'Centre')."
+ },
+ {
+  "id": 107,
+  "page": "index.htm",
+  "category": "fragment",
+  "issue": "Full name 外语教育技术中心 rendered only 'Language'.",
+  "fix": "'Foreign Language Educational Technology Centre'"
+ },
+ {
+  "id": 108,
+  "page": "index.htm",
+  "category": "fragment",
+  "issue": "外语课程教材研究与评估 + 中心 renders as 'Curriculum & Studies'; textbook research/evaluation lost.",
+  "fix": "'FL Curriculum, Textbook Research & Evaluation' + 'Centre' (cf. id 145)."
+ },
+ {
+  "id": 109,
+  "page": "index.htm",
+  "category": "fragment",
+  "issue": "外语教育与/教师教育/研究所 split: 'FL & Teacher'+'Education'+'Comparative' — third piece wrong.",
+  "fix": "Make joined text read 'Institute of FL Education and Teacher Education' (cf. id 146)."
+ },
+ {
+  "id": 111,
+  "page": "index.htm",
+  "category": "fragment",
+  "issue": "Shared fragment 研究所 (Institute) rendered 'Comparative'; reused after 外语教育与教师教育, 外国文学, 外国语言学, producing 'Foreign Comparative' etc.",
+  "fix": "'Institute'"
+ },
+ {
+  "id": 112,
+  "page": "index.htm",
+  "category": "fragment",
+  "issue": "Full name 外语测试与评价研究所 rendered only 'Language'.",
+  "fix": "'Institute of Foreign Language Testing and Assessment'"
+ },
+ {
+  "id": 113,
+  "page": "index.htm",
+  "category": "fragment",
+  "issue": "Full name 日语教育教学研究所 rendered only 'Japanese'.",
+  "fix": "'Institute of Japanese Language Education'"
+ },
+ {
+  "id": 114,
+  "page": "index.htm",
+  "category": "fragment",
+  "issue": "外国文学 + 研究所 renders 'Foreign Comparative'.",
+  "fix": "'Foreign Literature' (with 111 'Institute')."
+ },
+ {
+  "id": 115,
+  "page": "index.htm",
+  "category": "fragment",
+  "issue": "Full name 比较文化与翻译研究所 rendered only 'Culture'.",
+  "fix": "'Institute of Comparative Culture and Translation'"
+ },
+ {
+  "id": 116,
+  "page": "index.htm",
+  "category": "fragment",
+  "issue": "外国语言学 + 研究所 renders 'Foreign Comparative'.",
+  "fix": "'Foreign Linguistics' (with 111 'Institute'; cf. id 148)."
+ },
+ {
+  "id": 105,
+  "page": "kxyj/kypt/index.htm",
+  "category": "fragment",
+  "issue": "On the Research Platforms list this is a full unit name, but the English is a homepage image fragment ('East Asian'/'Language'/'Japanese'/'Culture'), unlike neighbouring full names (ids 142-148).",
+  "fix": "Centre for Comparative East Asian Cultural Studies"
+ },
+ {
+  "id": 107,
+  "page": "kxyj/kypt/index.htm",
+  "category": "fragment",
+  "issue": "On the Research Platforms list this is a full unit name, but the English is a homepage image fragment ('East Asian'/'Language'/'Japanese'/'Culture'), unlike neighbouring full names (ids 142-148).",
+  "fix": "Foreign Language Educational Technology Centre"
+ },
+ {
+  "id": 112,
+  "page": "kxyj/kypt/index.htm",
+  "category": "fragment",
+  "issue": "On the Research Platforms list this is a full unit name, but the English is a homepage image fragment ('East Asian'/'Language'/'Japanese'/'Culture'), unlike neighbouring full names (ids 142-148).",
+  "fix": "Institute of Foreign Language Testing and Assessment"
+ },
+ {
+  "id": 113,
+  "page": "kxyj/kypt/index.htm",
+  "category": "fragment",
+  "issue": "On the Research Platforms list this is a full unit name, but the English is a homepage image fragment ('East Asian'/'Language'/'Japanese'/'Culture'), unlike neighbouring full names (ids 142-148).",
+  "fix": "Institute of Japanese Language Education"
+ },
+ {
+  "id": 115,
+  "page": "kxyj/kypt/index.htm",
+  "category": "fragment",
+  "issue": "On the Research Platforms list this is a full unit name, but the English is a homepage image fragment ('East Asian'/'Language'/'Japanese'/'Culture'), unlike neighbouring full names (ids 142-148).",
+  "fix": "Institute of Comparative Culture and Translation"
+ },
+ {
+  "id": 119,
+  "page": "index.htm",
+  "category": "cross_page_inconsistency",
+  "issue": "公共外语教学研究部 rendered 'Public Foreign Language Education' here and in zzjg (row heading) but 'Department of Public Foreign Language Education' in ids 422, 472.",
+  "fix": "'Department of Public Foreign Language Education'"
+ },
+ {
+  "id": 79,
+  "page": "index.htm",
+  "category": "cross_page_inconsistency",
+  "issue": "Competition name omits 'FLTRP·iCreate Cup' and 'Understanding Contemporary China', used in id 83 for the same contest; 80 also drops 'Understanding Contemporary China' differently.",
+  "fix": "Use one form, e.g. '2026 FLTRP·iCreate Cup \"Understanding Contemporary China\" National Foreign Language Competition'."
+ },
+ {
+  "id": 84,
+  "page": "index.htm",
+  "category": "cross_page_inconsistency",
+  "issue": "Same event named 'Forum on Chinese and Foreign Literary Translation and Cultural Communication' in 82/293 but 'Summit Forum on Translation and Cultural Communication' here (drops 'Chinese and Foreign Literary').",
+  "fix": "'2nd Summit Forum on Chinese and Foreign Literary Translation and Cultural Communication (Notice No. 2)'"
+ },
+ {
+  "id": 274,
+  "page": "xwgg/tzgg/index.htm",
+  "category": "cross_page_inconsistency",
+  "issue": "Same event-name truncation as id 84 ('Chinese and Foreign Literary' missing).",
+  "fix": "Match the full forum name used in id 82."
+ },
+ {
+  "id": 85,
+  "page": "index.htm",
+  "category": "cross_page_inconsistency",
+  "issue": "Obituary for Miao Xingwei is posted, yet the Leadership page (id 410) still lists him as current Dean and the Full-time Faculty list (id 224) still lists him.",
+  "fix": "Update xygk/xyld and szdw/zrjs (or mark as late), or verify the obituary."
+ },
+ {
+  "id": 410,
+  "page": "xygk/xyld/index.htm",
+  "category": "cross_page_inconsistency",
+  "issue": "Miao Xingwei shown as current Dean although an obituary for him appears on index and tzgg (id 85).",
+  "fix": "Update leadership listing to reflect current Dean."
+ },
+ {
+  "id": 224,
+  "page": "szdw/zrjs/index.htm",
+  "category": "cross_page_inconsistency",
+  "issue": "Miao Xingwei listed as full-time faculty despite obituary (id 85).",
+  "fix": "Remove or mark as deceased."
+ },
+ {
+  "id": 94,
+  "page": "index.htm",
+  "category": "other",
+  "issue": "English omits the first partner 学研汇智公司; only HTC is mentioned.",
+  "fix": "'...Discusses Cooperation with Xueyan Huizhi and HTC VR Group' (verify company English names)."
+ },
+ {
+  "id": 135,
+  "page": "kxyj/kycg/index.htm",
+  "category": "other",
+  "issue": "Same omission of 学研汇智公司 as id 94.",
+  "fix": "Name both partner companies."
+ },
+ {
+  "id": 98,
+  "page": "index.htm",
+  "category": "other",
+  "issue": "Homepage summary drops CN number and MoE supervision that the journals page (176) gives; ISSN 1002-6541 / CN11-1318/G4 verified correct.",
+  "fix": "Optionally align with id 176: '(ISSN 1002-6541; CN 11-1318/G4), supervised by the Ministry of Education and sponsored by BNU...'"
+ },
+ {
+  "id": 422,
+  "page": "xygk/yczc/index.htm",
+  "category": "cross_page_inconsistency",
+  "issue": "States 7 research institutes and 5 research centres, but the Research Platforms page lists 6 centres and 6 institutes (12 items).",
+  "fix": "Verify; e.g. 'six research institutes and six research centres'."
+ },
+ {
+  "id": 422,
+  "page": "xygk/yczc/index.htm",
+  "category": "number_date",
+  "issue": "'over 100 full-time faculty members' vs 75 names on the Full-time Faculty list (szdw/zrjs).",
+  "fix": "Verify the figure or complete the faculty list."
+ },
+ {
+  "id": 422,
+  "page": "xygk/yczc/index.htm",
+  "category": "other",
+  "issue": "English omits the names of the five second-level doctoral programmes listed in the source.",
+  "fix": "Add: English Language and Literature, Japanese Language and Literature, Russian Language and Literature, Foreign Linguistics and Applied Linguistics, and English Curriculum and Pedagogy."
+ },
+ {
+  "id": 421,
+  "page": "xygk/yczc/index.htm",
+  "category": "fact",
+  "issue": "Historian 杨人楩 is miswritten 杨人梗 in source and romanised 'Yang Rengeng'; 于庚虞 should be 于赓虞 (romanisation Yu Gengyu is fine).",
+  "fix": "'Yang Renpian'; correct source characters."
+ },
+ {
+  "id": 398,
+  "page": "xygk/xylc/index.htm",
+  "category": "timeline_logic",
+  "issue": "First cohort of 17 graduates in 1913, only one year after the department was founded in 1912 (id 397); implausible unless the predecessor institution is explained.",
+  "fix": "Verify date or add context (students carried over from the predecessor school)."
+ },
+ {
+  "id": 400,
+  "page": "xygk/xylc/index.htm",
+  "category": "timeline_logic",
+  "issue": "English drops the date 17 February 1949; also Beiping was not renamed Beijing until September 1949, so 'Following the liberation, the city was renamed' compresses events.",
+  "fix": "'1949: After the peaceful liberation of Beiping, the city was renamed Beijing (Sept 1949) and the university became BNU...' and keep the source date if verified."
+ },
+ {
+  "id": 403,
+  "page": "xygk/xylc/index.htm",
+  "category": "timeline_logic",
+  "issue": "'Re-established' Japanese major, but the timeline never records an earlier Japanese programme (1949 lists only English and Russian).",
+  "fix": "Add the earlier founding or use 'established'."
+ },
+ {
+  "id": 440,
+  "page": "xygk/zzjg/index.htm",
+  "category": "contact",
+  "issue": "Email domain typo 'bnu.du.cn'.",
+  "fix": "dongying@bnu.edu.cn"
+ },
+ {
+  "id": 456,
+  "page": "xygk/zzjg/index.htm",
+  "category": "contact",
+  "issue": "Email domain typo 'bnu.du.cn'.",
+  "fix": "wangyunli@bnu.edu.cn"
+ },
+ {
+  "id": 501,
+  "page": "xygk/zzjg/index.htm",
+  "category": "other",
+  "issue": "Duplicated word: 'Rear Main Building Building 1005'.",
+  "fix": "'Rear Main Building 1005'"
+ },
+ {
+  "id": 517,
+  "page": "xygk/zzjg/index.htm",
+  "category": "fragment",
+  "issue": "后主/楼1005 split across cells; 'Rear Main Building' + 'Building 1005' duplicates 'Building'.",
+  "fix": "517 'Rear Main', 518 'Building 1005' (or 517 full text, 518 empty)."
+ },
+ {
+  "id": 518,
+  "page": "xygk/zzjg/index.htm",
+  "category": "fragment",
+  "issue": "Second half of split room label duplicates 'Building'.",
+  "fix": "'Building 1005' with 517 'Rear Main'."
+ },
+ {
+  "id": 51,
+  "page": "index.htm",
+  "category": "cross_page_inconsistency",
+  "issue": "后主楼 is 'Houzhulou' in the site footer but 'Rear Main Building' on the Organization page (ids 435 etc.).",
+  "fix": "Use one rendering site-wide, e.g. 'Houzhulou (Rear Main Building)'."
+ },
+ {
+  "id": 433,
+  "page": "xygk/zzjg/index.htm",
+  "category": "contact",
+  "issue": "Office phone numbers given as 8-digit local numbers without area/country code, while footer uses '+86-10-5880 7678'.",
+  "fix": "Use '+86-10-5880 8021' format consistently."
+ },
+ {
+  "id": 511,
+  "page": "xygk/zzjg/index.htm",
+  "category": "contact",
+  "issue": "Staff contact uses a personal QQ email on an official listing.",
+  "fix": "Replace with institutional @bnu.edu.cn address if available."
+ },
+ {
+  "id": 525,
+  "page": "xygk/zzjg/index.htm",
+  "category": "contact",
+  "issue": "Staff contact uses a personal 163.com email on an official listing.",
+  "fix": "Replace with institutional @bnu.edu.cn address if available."
+ },
+ {
+  "id": 497,
+  "page": "xygk/zzjg/index.htm",
+  "category": "cross_page_inconsistency",
+  "issue": "二级 rendered 'Secondary' here but as school-level 'Faculty' in 二级教代会 'Faculty Congress' (id 34).",
+  "fix": "'School Committee for Care of the Next Generation'"
+ },
+ {
+  "id": 220,
+  "page": "szdw/zrjs/index.htm",
+  "category": "other",
+  "issue": "List claims alphabetical by surname pinyin, but Lian Meili appears after Liu Yonghou.",
+  "fix": "Move Lian Meili before Lin Dunlai."
+ },
+ {
+  "id": 251,
+  "page": "szdw/zrjs/index.htm",
+  "category": "other",
+  "issue": "Xie Yaqing appears after Xu Chang/Xu Xuefeng, breaking pinyin order.",
+  "fix": "Move Xie Yaqing before Xin Jieting."
+ },
+ {
+  "id": 189,
+  "page": "szdw/kzjs/index.htm",
+  "category": "fragment",
+  "issue": "Two visiting faculty (许钧, 申丹) merged into one node 'Xu Jun Shen Dan'.",
+  "fix": "Split into 'Xu Jun' and 'Shen Dan'."
+ },
+ {
+  "id": 391,
+  "page": "xwgg/xwdt/index.htm",
+  "category": "number_date",
+  "issue": "Source says 1711 articles, English says 1,708.",
+  "fix": "'Total articles: 1,711'"
+ },
+ {
+  "id": 288,
+  "page": "xwgg/tzgg/index.htm",
+  "category": "number_date",
+  "issue": "Total 20 with page 1/1, but only 19 notices are listed.",
+  "fix": "Verify count / missing item."
+ },
+ {
+  "id": 55,
+  "page": "djgh/jgzj/index.htm",
+  "category": "number_date",
+  "issue": "Total articles: 1 but no article is listed on the page.",
+  "fix": "Verify listing or count."
+ },
+ {
+  "id": 296,
+  "page": "xwgg/xwdt/index.htm",
+  "category": "timeline_logic",
+  "issue": "40th Jingshi Forum listed below the 39th (id 291) on a reverse-chronological news list.",
+  "fix": "Check dates/order."
+ },
+ {
+  "id": 292,
+  "page": "xwgg/xwdt/index.htm",
+  "category": "other",
+  "issue": "Same item appears twice on the news list; source title is truncated (unclosed quotation) yet English adds 'at Jinan Foreign Language School' not in the visible source.",
+  "fix": "Remove duplicate; verify full title."
+ },
+ {
+  "id": 139,
+  "page": "kxyj/kycg/index.htm",
+  "category": "number_date",
+  "issue": "'第四届' (4th) omitted from award name.",
+  "fix": "'...First Prize at the 4th Beijing Basic Education Teaching Achievement Awards'"
+ },
+ {
+  "id": 65,
+  "page": "gjjl/xspc/index.htm",
+  "category": "other",
+  "issue": "Missing space after colon and second half of title (向北唤醒芬芳) dropped, unlike other diary titles.",
+  "fix": "'Warwick Diary 9: Chasing the Sunset West, Waking the Fragrance North'"
+ }
+]

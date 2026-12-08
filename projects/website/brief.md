@@ -1,0 +1,4 @@
+- Text: English version of the website of the School of Foreign Languages and Literature, Beijing Normal University (navigation labels, breadcrumbs starting with "»", headlines, staff contacts, page counters).
+- Readers: international prospective students (especially PhD applicants), visiting scholars, partner universities. They need to find admissions information, contact the right person, and understand the School's history and research centres.
+- Conventions: British spelling throughout (Centre, Programme, Organisation). Use the official English names of the university, its units and national competitions where they exist. Building names: 后主楼 = Rear Main Building.
+- Breadcrumb "» X" must read exactly like the navigation label of X.

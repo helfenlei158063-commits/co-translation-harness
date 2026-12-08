@@ -1,0 +1,638 @@
+[
+ {
+  "id": 8,
+  "category": "consistency",
+  "issue": "US spelling 'Organization' inconsistent with British -ise spelling used elsewhere (Organises, Organisation)",
+  "fix": "Organisation"
+ },
+ {
+  "id": 28,
+  "category": "consistency",
+  "issue": "'Programs' inconsistent with 'Programme(s)' used elsewhere",
+  "fix": "Joint Programmes"
+ },
+ {
+  "id": 44,
+  "category": "mismatch",
+  "issue": "Breadcrumb renders the parent section instead of the current subsection named in the Chinese",
+  "fix": "» Faculty Congress"
+ },
+ {
+  "id": 51,
+  "category": "consistency",
+  "issue": "后主楼 rendered 'Houzhulou' here but 'Rear Main Building' in all office entries",
+  "fix": "Address: Rear Main Building, Beijing Normal University, No. 19 Xinjiekouwai Street, Haidian District, Beijing"
+ },
+ {
+  "id": 54,
+  "category": "mismatch",
+  "issue": "Breadcrumb renders the parent section instead of the current subsection named in the Chinese",
+  "fix": "» Faculty Home"
+ },
+ {
+  "id": 56,
+  "category": "mismatch",
+  "issue": "Breadcrumb renders the parent section instead of the current subsection named in the Chinese",
+  "fix": "» Branch Highlights"
+ },
+ {
+  "id": 57,
+  "category": "mismatch",
+  "issue": "Breadcrumb renders the parent section instead of the current subsection named in the Chinese",
+  "fix": "» Special Events"
+ },
+ {
+  "id": 58,
+  "category": "mismatch",
+  "issue": "Breadcrumb renders the parent section instead of the current subsection named in the Chinese",
+  "fix": "» Overview"
+ },
+ {
+  "id": 59,
+  "category": "mismatch",
+  "issue": "Breadcrumb renders the parent section instead of the current subsection named in the Chinese",
+  "fix": "» Faculty Abroad"
+ },
+ {
+  "id": 60,
+  "category": "mismatch",
+  "issue": "Breadcrumb renders the parent section instead of the current subsection named in the Chinese",
+  "fix": "» Joint Programs"
+ },
+ {
+  "id": 61,
+  "category": "mismatch",
+  "issue": "Breadcrumb renders the parent section instead of the current subsection named in the Chinese",
+  "fix": "» Student Exchange"
+ },
+ {
+  "id": 65,
+  "category": "spelling_format",
+  "issue": "Missing space after colon; second half of title (向北唤醒芬芳) omitted",
+  "fix": "Warwick Diary 9: Chasing the Sunset West, Awakening Fragrance in the North"
+ },
+ {
+  "id": 71,
+  "category": "omission",
+  "issue": "Main title 不凋的长夏 (The Unfading Long Summer) omitted",
+  "fix": "Warwick Diary 5: An Unfading Summer — A Visit to Stratford-upon-Avon"
+ },
+ {
+  "id": 76,
+  "category": "mismatch",
+  "issue": "Fragment 通 (from 通知公告) rendered as unrelated 'Academic Events'",
+  "fix": "Notices"
+ },
+ {
+  "id": 77,
+  "category": "mismatch",
+  "issue": "公告 (Announcements) rendered as unrelated 'Research Output'",
+  "fix": "Announcements"
+ },
+ {
+  "id": 79,
+  "category": "omission",
+  "issue": "Competition name 外研社·国才杯 and track 理解当代中国 omitted; inconsistent with entry 83",
+  "fix": "Good News: 2026 'FLTRP·ETIC Cup' 'Understanding Contemporary China' National College Students' Foreign Language Competition (English Track) Concludes Successfully"
+ },
+ {
+  "id": 80,
+  "category": "omission",
+  "issue": "Competition name 外研社·国才杯 omitted; inconsistent naming of the same competition",
+  "fix": "Good News: Japanese and Russian Students Excel at the Beijing Division of the 2026 'FLTRP·ETIC Cup' National Foreign Language Competition"
+ },
+ {
+  "id": 83,
+  "category": "terminology",
+  "issue": "国才杯 is the ETIC Cup, not 'iCreate Cup'; 理解当代中国 omitted",
+  "fix": "Competition Notice: 2026 'FLTRP·ETIC Cup' 'Understanding Contemporary China' National College Students' Foreign Language Competition"
+ },
+ {
+  "id": 84,
+  "category": "consistency",
+  "issue": "中外文学翻译 shortened to 'Translation'; forum name inconsistent with entries 82/293",
+  "fix": "'Humanities Research and Scientific Thought in the Age of Digital Intelligence': 2nd Summit Forum on Chinese and Foreign Literary Translation and Cultural Communication (Notice No. 2)"
+ },
+ {
+  "id": 87,
+  "category": "accuracy",
+  "issue": "硕士研究生 means master's students, not generic 'postgraduate'",
+  "fix": "2026 Master's Admissions Re-examination Plan, School of Foreign Languages and Literature, BNU"
+ },
+ {
+  "id": 93,
+  "category": "accuracy",
+  "issue": "第13讲 is the 13th lecture of a lecture series (讲坛), not the 13th forum",
+  "fix": "Jingshi Lecture Series on Functional Linguistics: Lecture 13 Held"
+ },
+ {
+  "id": 94,
+  "category": "omission",
+  "issue": "Partner company 学研汇智公司 omitted",
+  "fix": "School's Language Intelligence and Language Services Platform Holds Cooperation Talks with Xueyan Huizhi and HTC VIVE"
+ },
+ {
+  "id": 96,
+  "category": "omission",
+  "issue": "工作推进 (work progress) part of the meeting omitted",
+  "fix": "Expert Review and Work Progress Meeting Held for the 'Language Intelligence and Language Services' Research Innovation Platform"
+ },
+ {
+  "id": 101,
+  "category": "mismatch",
+  "issue": "Split label misaligned: English 'Russian' does not correspond to the Chinese segment",
+  "fix": "Center for Russian Studies"
+ },
+ {
+  "id": 102,
+  "category": "mismatch",
+  "issue": "Split label misaligned: English 'Studies' does not correspond to the Chinese segment",
+  "fix": "(label fragment) Center"
+ },
+ {
+  "id": 103,
+  "category": "mismatch",
+  "issue": "Split label misaligned: English 'Functional' does not correspond to the Chinese segment",
+  "fix": "Center for Functional Linguistics"
+ },
+ {
+  "id": 104,
+  "category": "mismatch",
+  "issue": "Split label misaligned: English 'Linguistics' does not correspond to the Chinese segment",
+  "fix": "(label fragment) Research Center"
+ },
+ {
+  "id": 105,
+  "category": "mismatch",
+  "issue": "Split label misaligned: English 'East Asian' does not correspond to the Chinese segment",
+  "fix": "Center for Comparative East Asian Cultural Studies"
+ },
+ {
+  "id": 106,
+  "category": "mismatch",
+  "issue": "Split label misaligned: English 'MTI' does not correspond to the Chinese segment",
+  "fix": "MTI Education Center"
+ },
+ {
+  "id": 107,
+  "category": "mismatch",
+  "issue": "Split label misaligned: English 'Language' does not correspond to the Chinese segment",
+  "fix": "Center for Foreign Language Education Technology"
+ },
+ {
+  "id": 108,
+  "category": "mismatch",
+  "issue": "Split label misaligned: English 'Curriculum &' does not correspond to the Chinese segment",
+  "fix": "Center for Foreign Language Curriculum, Textbook Research and Evaluation"
+ },
+ {
+  "id": 109,
+  "category": "mismatch",
+  "issue": "Split label misaligned: English 'FL & Teacher' does not correspond to the Chinese segment",
+  "fix": "(label fragment) Foreign Language Education and"
+ },
+ {
+  "id": 110,
+  "category": "mismatch",
+  "issue": "Split label misaligned: English 'Education' does not correspond to the Chinese segment",
+  "fix": "(label fragment) Teacher Education"
+ },
+ {
+  "id": 111,
+  "category": "mismatch",
+  "issue": "Split label misaligned: English 'Comparative' does not correspond to the Chinese segment",
+  "fix": "(label fragment) Institute"
+ },
+ {
+  "id": 112,
+  "category": "mismatch",
+  "issue": "Split label misaligned: English 'Language' does not correspond to the Chinese segment",
+  "fix": "Institute of Foreign Language Testing and Assessment"
+ },
+ {
+  "id": 113,
+  "category": "mismatch",
+  "issue": "Split label misaligned: English 'Japanese' does not correspond to the Chinese segment",
+  "fix": "Institute of Japanese Language Teaching"
+ },
+ {
+  "id": 114,
+  "category": "mismatch",
+  "issue": "Split label misaligned: English 'Foreign' does not correspond to the Chinese segment",
+  "fix": "Foreign Literature"
+ },
+ {
+  "id": 115,
+  "category": "mismatch",
+  "issue": "Split label misaligned: English 'Culture' does not correspond to the Chinese segment",
+  "fix": "Institute of Comparative Culture and Translation Studies"
+ },
+ {
+  "id": 116,
+  "category": "mismatch",
+  "issue": "Split label misaligned: English 'Foreign' does not correspond to the Chinese segment",
+  "fix": "Foreign Linguistics"
+ },
+ {
+  "id": 118,
+  "category": "omission",
+  "issue": "公开 (disclosure/transparency) omitted",
+  "fix": "Party and Administrative Affairs Disclosure"
+ },
+ {
+  "id": 119,
+  "category": "consistency",
+  "issue": "研究部 omitted; elsewhere rendered 'Department of Public Foreign Language Education'",
+  "fix": "Department of Public Foreign Language Education"
+ },
+ {
+  "id": 127,
+  "category": "mismatch",
+  "issue": "学院 rendered as run-together 'SchoolHighlights' (missing space, misaligned split)",
+  "fix": "School"
+ },
+ {
+  "id": 128,
+  "category": "mismatch",
+  "issue": "采 (fragment of 风采) rendered as unrelated run-together 'LinksConnect'",
+  "fix": "Highlights"
+ },
+ {
+  "id": 130,
+  "category": "omission",
+  "issue": "Event title 衣冠载道，织就文明 and co-organiser (BNU SFLL) omitted",
+  "fix": "'Attire Carries the Way, Weaving Civilisation': NMC–BNU SFLL Volunteer Activity for International Museum Day"
+ },
+ {
+  "id": 133,
+  "category": "omission",
+  "issue": "二外俄语 (Russian as a second foreign language) omitted",
+  "fix": "BNU Russian & Russian as a Second Foreign Language: Welcome to Join Us!"
+ },
+ {
+  "id": 134,
+  "category": "mismatch",
+  "issue": "Breadcrumb renders the parent section instead of the current subsection named in the Chinese",
+  "fix": "» Research Output"
+ },
+ {
+  "id": 139,
+  "category": "omission",
+  "issue": "第四届 (4th) omitted",
+  "fix": "Professor Wang Qiang and Team Win First Prize at the 4th Beijing Basic Education Teaching Achievement Awards"
+ },
+ {
+  "id": 141,
+  "category": "mismatch",
+  "issue": "Breadcrumb renders the parent section instead of the current subsection named in the Chinese",
+  "fix": "» Research Platforms"
+ },
+ {
+  "id": 142,
+  "category": "consistency",
+  "issue": "'Center' (US) inconsistent with 'Centre' used elsewhere (121, 162, 165-170, 448, 462, 523)",
+  "fix": "Use 'Centre' consistently"
+ },
+ {
+  "id": 143,
+  "category": "consistency",
+  "issue": "'Center' (US) inconsistent with 'Centre' used elsewhere (121, 162, 165-170, 448, 462, 523)",
+  "fix": "Use 'Centre' consistently"
+ },
+ {
+  "id": 144,
+  "category": "consistency",
+  "issue": "'Center' (US) inconsistent with 'Centre' used elsewhere (121, 162, 165-170, 448, 462, 523)",
+  "fix": "Use 'Centre' consistently"
+ },
+ {
+  "id": 145,
+  "category": "consistency",
+  "issue": "'Center' (US) inconsistent with 'Centre' used elsewhere (121, 162, 165-170, 448, 462, 523)",
+  "fix": "Use 'Centre' consistently"
+ },
+ {
+  "id": 150,
+  "category": "mismatch",
+  "issue": "Breadcrumb renders the parent section instead of the current subsection named in the Chinese",
+  "fix": "» Research Teams"
+ },
+ {
+  "id": 156,
+  "category": "mismatch",
+  "issue": "Breadcrumb renders the parent section instead of the current subsection named in the Chinese",
+  "fix": "» Academic Events"
+ },
+ {
+  "id": 158,
+  "category": "accuracy",
+  "issue": "第12讲 is the 12th lecture of a lecture series (讲坛), not the 12th forum",
+  "fix": "Jingshi Lecture Series on Functional Linguistics: Lecture 12 Held"
+ },
+ {
+  "id": 159,
+  "category": "omission",
+  "issue": "中国 and 高端 omitted",
+  "fix": "6th China High-level Forum on Educational Linguistics Successfully Held"
+ },
+ {
+  "id": 160,
+  "category": "accuracy",
+  "issue": "第11讲 is the 11th lecture of a lecture series (讲坛), not the 11th forum",
+  "fix": "Jingshi Lecture Series on Functional Linguistics: Lecture 11 Held"
+ },
+ {
+  "id": 162,
+  "category": "consistency",
+  "issue": "'Russian Studies Centre' inconsistent with entry 142 'Center for Russian Studies'",
+  "fix": "BNU Centre for Russian Studies Hosts 10th Forum on China–Russia Exchange"
+ },
+ {
+  "id": 168,
+  "category": "spelling_format",
+  "issue": "Lowercase 'principles' after colon in title case headline; title heavily abridged",
+  "fix": "Translation Centre Lecture: Principles and Strategies for Translating Peking Opera into English"
+ },
+ {
+  "id": 171,
+  "category": "terminology",
+  "issue": "新文科 is standardly 'New Liberal Arts'",
+  "fix": "2nd Lecture in the 'New Liberal Arts and Foreign Language Disciplines' Series"
+ },
+ {
+  "id": 175,
+  "category": "mismatch",
+  "issue": "Breadcrumb renders the parent section instead of the current subsection named in the Chinese",
+  "fix": "» Academic Journals"
+ },
+ {
+  "id": 180,
+  "category": "mismatch",
+  "issue": "Breadcrumb renders the parent section instead of the current subsection named in the Chinese",
+  "fix": "» Undergraduate Education"
+ },
+ {
+  "id": 182,
+  "category": "mismatch",
+  "issue": "Breadcrumb renders the parent section instead of the current subsection named in the Chinese",
+  "fix": "» Graduate Education"
+ },
+ {
+  "id": 183,
+  "category": "mismatch",
+  "issue": "Breadcrumb renders the parent section instead of the current subsection named in the Chinese",
+  "fix": "» Visiting Faculty"
+ },
+ {
+  "id": 189,
+  "category": "spelling_format",
+  "issue": "Two names run together without separator",
+  "fix": "Xu Jun, Shen Dan"
+ },
+ {
+  "id": 191,
+  "category": "mismatch",
+  "issue": "Breadcrumb renders the parent section instead of the current subsection named in the Chinese",
+  "fix": "» Full-time Faculty"
+ },
+ {
+  "id": 268,
+  "category": "mismatch",
+  "issue": "Breadcrumb renders the parent section instead of the current subsection named in the Chinese",
+  "fix": "» Postdoctoral Fellows"
+ },
+ {
+  "id": 273,
+  "category": "mismatch",
+  "issue": "Breadcrumb renders the parent section instead of the current subsection named in the Chinese",
+  "fix": "» Notices"
+ },
+ {
+  "id": 274,
+  "category": "consistency",
+  "issue": "中外文学翻译 shortened to 'Translation'; forum name inconsistent with entries 82/293",
+  "fix": "'Humanities Research and Scientific Thought in the Age of Digital Intelligence': 2nd Summit Forum on Chinese and Foreign Literary Translation and Cultural Communication (Notice No. 2)"
+ },
+ {
+  "id": 277,
+  "category": "fluency",
+  "issue": "'Welcome to Apply for' is unidiomatic",
+  "fix": "Applications Welcome: PhD Programmes at BNU SFLL"
+ },
+ {
+  "id": 278,
+  "category": "terminology",
+  "issue": "国才杯 is the ETIC Cup, not 'iCreate Cup'; 理解当代中国 omitted",
+  "fix": "Competition Notice: 2025 'FLTRP·ETIC Cup' 'Understanding Contemporary China' National College Students' Foreign Language Competition"
+ },
+ {
+  "id": 283,
+  "category": "accuracy",
+  "issue": "硕士研究生 means master's students, not generic 'postgraduate'",
+  "fix": "2025 Master's Admissions Re-examination Plan"
+ },
+ {
+  "id": 289,
+  "category": "mismatch",
+  "issue": "Breadcrumb renders the parent section instead of the current subsection named in the Chinese",
+  "fix": "» News"
+ },
+ {
+  "id": 291,
+  "category": "accuracy",
+  "issue": "第39讲 is the 39th lecture of a lecture series (讲坛), not the 39th forum",
+  "fix": "Jingshi Lecture Series on Functional Linguistics: Lecture 39 Held"
+ },
+ {
+  "id": 292,
+  "category": "addition",
+  "issue": "English adds content (teacher training camp, Jinan Foreign Language School) not in source; source theme omitted",
+  "fix": "Russian Department Holds 'Three Entries Leading, Digital Intelligence Empowering, Soul-Casting Education' ..."
+ },
+ {
+  "id": 296,
+  "category": "accuracy",
+  "issue": "第40讲 is the 40th lecture of a lecture series (讲坛), not the 40th forum",
+  "fix": "Jingshi Lecture Series on Functional Linguistics: Lecture 40 Held"
+ },
+ {
+  "id": 298,
+  "category": "consistency",
+  "issue": "四川招生组 rendered 'Admissions Group' here but 'Admissions Team' in 305",
+  "fix": "Sichuan Admissions Team Holds Symposium for the Class of 2026"
+ },
+ {
+  "id": 304,
+  "category": "omission",
+  "issue": "励耘俄语 and 能力提升 (capacity enhancement) omitted",
+  "fix": "Russian Department Holds Liyun Russian Workshop on Enhancing Teaching and Research Capacity"
+ },
+ {
+  "id": 305,
+  "category": "consistency",
+  "issue": "四川招生组 rendered 'Admissions Team' here but 'Admissions Group' in 298",
+  "fix": "Use one rendering consistently, e.g. Sichuan Admissions Team"
+ },
+ {
+  "id": 391,
+  "category": "number",
+  "issue": "Article count wrong: 1711 rendered as 1,708",
+  "fix": "Total articles: 1,711"
+ },
+ {
+  "id": 392,
+  "category": "mismatch",
+  "issue": "Breadcrumb renders the parent section instead of the current subsection named in the Chinese",
+  "fix": "» Distinguished Alumni"
+ },
+ {
+  "id": 393,
+  "category": "mismatch",
+  "issue": "Breadcrumb renders the parent section instead of the current subsection named in the Chinese",
+  "fix": "» My SFLL"
+ },
+ {
+  "id": 394,
+  "category": "mismatch",
+  "issue": "Breadcrumb renders the parent section instead of the current subsection named in the Chinese",
+  "fix": "» Alumni Charter"
+ },
+ {
+  "id": 395,
+  "category": "mismatch",
+  "issue": "Breadcrumb renders the parent section instead of the current subsection named in the Chinese",
+  "fix": "» Alumni Fund"
+ },
+ {
+  "id": 396,
+  "category": "mismatch",
+  "issue": "Breadcrumb renders the parent section instead of the current subsection named in the Chinese",
+  "fix": "» History"
+ },
+ {
+  "id": 397,
+  "category": "terminology",
+  "issue": "英语部 (1912) rendered 'English Department', making the 1928 renaming to 英语系 'Department of English' meaningless",
+  "fix": "1912: The English Division was founded, marking the formal establishment of the foreign language discipline."
+ },
+ {
+  "id": 400,
+  "category": "omission",
+  "issue": "Exact date 2月17日 omitted",
+  "fix": "17 February 1949: Following the peaceful liberation of Beiping, ..."
+ },
+ {
+  "id": 405,
+  "category": "mismatch",
+  "issue": "Breadcrumb renders the parent section instead of the current subsection named in the Chinese",
+  "fix": "» Leadership"
+ },
+ {
+  "id": 420,
+  "category": "mismatch",
+  "issue": "Breadcrumb renders the parent section instead of the current subsection named in the Chinese",
+  "fix": "» Dean's Message"
+ },
+ {
+  "id": 421,
+  "category": "terminology",
+  "issue": "英语部 rendered 'English Department', conflating it with 英语系; also 'Over more than a century' is awkward; 以外国语言文学研究为基础 and 坚持内涵发展 omitted",
+  "fix": "...traces its origins to the English Division founded in 1912 at Beijing Higher Normal School... Over a century of development..."
+ },
+ {
+  "id": 422,
+  "category": "omission",
+  "issue": "Names of the five second-level doctoral programmes omitted; 'Over more than a century' awkward",
+  "fix": "...five second-level doctoral programmes (English Language and Literature, Japanese Language and Literature, Russian Language and Literature, Foreign Linguistics and Applied Linguistics, and English Subject Pedagogy)..."
+ },
+ {
+  "id": 424,
+  "category": "mismatch",
+  "issue": "Breadcrumb renders the parent section instead of the current subsection named in the Chinese",
+  "fix": "» Organization"
+ },
+ {
+  "id": 440,
+  "category": "spelling_format",
+  "issue": "Email domain typo 'bnu.du.cn' (should be bnu.edu.cn)",
+  "fix": "Email: dongying@bnu.edu.cn"
+ },
+ {
+  "id": 456,
+  "category": "spelling_format",
+  "issue": "Email domain typo 'bnu.du.cn' (should be bnu.edu.cn)",
+  "fix": "Email: wangyunli@bnu.edu.cn"
+ },
+ {
+  "id": 497,
+  "category": "accuracy",
+  "issue": "二级 means school-level, not 'Secondary'",
+  "fix": "School-level Working Committee for the Care of the Next Generation"
+ },
+ {
+  "id": 501,
+  "category": "spelling_format",
+  "issue": "Duplicated word 'Building Building'",
+  "fix": "Rear Main Building 1005"
+ },
+ {
+  "id": 508,
+  "category": "fluency",
+  "issue": "'Graduate Daily Management' is unidiomatic",
+  "fix": "Day-to-day Management of Graduate Students"
+ },
+ {
+  "id": 509,
+  "category": "accuracy",
+  "issue": "户档管理 means household registration and personal file management, not just student records",
+  "fix": "Employment, Hukou and Personal File Management"
+ },
+ {
+  "id": 517,
+  "category": "mismatch",
+  "issue": "Split segment 后主 rendered as full 'Rear Main Building' (misaligned with 楼1005)",
+  "fix": "Rear Main"
+ },
+ {
+  "id": 518,
+  "category": "mismatch",
+  "issue": "Split segment 楼1005 rendered 'Building 1005', producing duplicated 'Building'",
+  "fix": "Building 1005 (merge with 517 as 'Rear Main Building 1005')"
+ },
+ {
+  "id": 520,
+  "category": "fluency",
+  "issue": "'Undergraduate Daily Management' is unidiomatic",
+  "fix": "Day-to-day Management of Undergraduates"
+ },
+ {
+  "id": 552,
+  "category": "mismatch",
+  "issue": "Breadcrumb renders the parent section instead of the current subsection named in the Chinese",
+  "fix": "» Training"
+ },
+ {
+  "id": 553,
+  "category": "mismatch",
+  "issue": "Breadcrumb renders the parent section instead of the current subsection named in the Chinese",
+  "fix": "» Career Guidance"
+ },
+ {
+  "id": 554,
+  "category": "mismatch",
+  "issue": "Breadcrumb renders the parent section instead of the current subsection named in the Chinese",
+  "fix": "» Admissions Guide"
+ },
+ {
+  "id": 559,
+  "category": "consistency",
+  "issue": "新闻动态 rendered 'Latest Events' here but 'News' in entry 271",
+  "fix": "News"
+ },
+ {
+  "id": 562,
+  "category": "consistency",
+  "issue": "学术期刊 rendered 'Journals' here but 'Academic Journals' in entry 25",
+  "fix": "Academic Journals"
+ }
+]

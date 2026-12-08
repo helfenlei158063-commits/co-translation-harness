@@ -1,0 +1,8 @@
+preset = "zh2en"
+src_lang = "Chinese"
+tgt_lang = "English"
+tgt_code = "en"
+
+[rules]
+target_lang = "en"
+breadcrumb_prefix = ""

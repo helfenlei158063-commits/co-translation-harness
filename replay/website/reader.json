@@ -1,0 +1,548 @@
+[
+ {
+  "id": 18,
+  "category": "unclear",
+  "issue": "'Training' under Admissions & Careers is vague: training for whom (students, teachers, continuing education)?",
+  "fix": "Specify, e.g. 'Continuing Education & Training' or 'Career Training'."
+ },
+ {
+  "id": 29,
+  "category": "unclear",
+  "issue": "'Faculty Abroad' is ambiguous: faculty working abroad, visiting abroad, or overseas faculty?",
+  "fix": "Use e.g. 'Faculty Overseas Visits' or 'Faculty Mobility'."
+ },
+ {
+  "id": 33,
+  "category": "unclear",
+  "issue": "'Faculty Home' is unclear to an English reader (sounds like a homepage or residence).",
+  "fix": "Clarify the function, e.g. 'Staff Welfare' or 'Faculty Union Activities'."
+ },
+ {
+  "id": 36,
+  "category": "unclear",
+  "issue": "'Branch Highlights' has no referent; reader cannot tell which branch (Party branch? campus branch?).",
+  "fix": "Use 'Party Branch Highlights' or similar."
+ },
+ {
+  "id": 41,
+  "category": "unclear",
+  "issue": "'My SFLL' gives no hint of what it contains (login portal? personal page?).",
+  "fix": "Rename to describe the destination, e.g. 'Staff & Student Portal'."
+ },
+ {
+  "id": 42,
+  "category": "unidiomatic",
+  "issue": "'Location:' as a breadcrumb label reads like a physical address.",
+  "fix": "Use 'You are here:' or drop the label."
+ },
+ {
+  "id": 51,
+  "category": "inconsistent",
+  "issue": "Address gives building as pinyin 'Houzhulou', while staff contacts use 'Rear Main Building'; a visitor cannot tell these are the same building.",
+  "fix": "Use one name throughout, e.g. 'Rear Main Building (Houzhulou)'."
+ },
+ {
+  "id": 50,
+  "category": "contact_info",
+  "issue": "Main phone has full international format, but all staff numbers (e.g. 433 'Tel: 5880 8021') lack +86-10, unusable from abroad.",
+  "fix": "Add +86-10- to every staff phone number or state the prefix once in the contact table header."
+ },
+ {
+  "id": 52,
+  "category": "contact_info",
+  "issue": "'WeChat: BNU SFLL' looks like a display name, not a searchable WeChat ID.",
+  "fix": "Give the actual official account ID or a QR code."
+ },
+ {
+  "id": 62,
+  "category": "inconsistent",
+  "issue": "Headline 'Broad in Learning, East and West; Exchanging and Learning from One Another' echoes the School motto but differs from its rendering in 423; the second half sounds translated.",
+  "fix": "Align with motto wording and simplify, e.g. 'Learning Across East and West: Mutual Exchange'."
+ },
+ {
+  "id": 65,
+  "category": "format",
+  "issue": "Missing space after colon ('Diary 9:Chasing').",
+  "fix": "'Warwick Diary 9: Chasing the Sunset West'."
+ },
+ {
+  "id": 74,
+  "category": "unclear",
+  "issue": "'Correct View of Political Achievements' is opaque political jargon for an international reader.",
+  "fix": "Paraphrase meaningfully or omit from the English site."
+ },
+ {
+  "id": 75,
+  "category": "unclear",
+  "issue": "'Seeking the Way at Jingshi' and 'Sparks of Fire' are opaque; 'Jingshi' is never explained.",
+  "fix": "Explain Jingshi (e.g. BNU's historic name/brand) and simplify, e.g. 'Jingshi Lecture Series on Regional and Country Studies'."
+ },
+ {
+  "id": 79,
+  "category": "unidiomatic",
+  "issue": "'Good News:' headline prefix sounds translated (also 80, 81, 294).",
+  "fix": "Drop the prefix: e.g. 'Students Win Awards at ...'."
+ },
+ {
+  "id": 82,
+  "category": "inconsistent",
+  "issue": "The same event appears as '2nd Forum on Chinese and Foreign Literary Translation and Cultural Communication' (82, 293) and '2nd Summit Forum on Translation and Cultural Communication' (84, 274).",
+  "fix": "Use one official event name everywhere."
+ },
+ {
+  "id": 85,
+  "category": "logic_or_fact",
+  "issue": "Obituary for Professor Miao Xingwei, yet he is listed as current Dean (410) and as full-time faculty (224). A visiting scholar would not know whom to contact.",
+  "fix": "Update leadership and faculty pages, or confirm which is correct."
+ },
+ {
+  "id": 86,
+  "category": "format",
+  "issue": "Notice numbering format differs: ', Notice No. 2' here vs '(Notice No. 2)' elsewhere.",
+  "fix": "Use '(Notice No. 2)' consistently."
+ },
+ {
+  "id": 87,
+  "category": "misleading_term",
+  "issue": "'Re-examination' suggests a resit; English readers will not understand it is the second-round exam/interview stage of admission (also 275, 282, 283, 284).",
+  "fix": "Use 'Second-Round Examination (Interview)' and explain briefly."
+ },
+ {
+  "id": 87,
+  "category": "inconsistent",
+  "issue": "Admissions notices alternate between 'Scheme' and 'Arrangements' and between 'Postgraduate' and 'PhD'; unclear whether 'Postgraduate' means master's only.",
+  "fix": "Standardise: 'Master's Admissions ...' vs 'PhD Admissions ...' and one noun."
+ },
+ {
+  "id": 88,
+  "category": "inconsistent",
+  "issue": "Same Japanese symposium seems titled differently in 276 ('Symposium on Japanese Curriculum Reform and BNU's 8th Teacher Training Workshop').",
+  "fix": "Use one event name."
+ },
+ {
+  "id": 92,
+  "category": "unclear",
+  "issue": "'Jingzhu Mudu Salon' is untranslated pinyin with no meaning.",
+  "fix": "Translate or gloss, e.g. 'Beijing–Zhuhai Reading Salon'."
+ },
+ {
+  "id": 93,
+  "category": "logic_or_fact",
+  "issue": "Jingshi Forum on Functional Linguistics numbering is contradictory: 11th, 12th, 13th (160, 158, 93) vs 39th and 40th (291, 296).",
+  "fix": "Check edition numbers."
+ },
+ {
+  "id": 93,
+  "category": "unidiomatic",
+  "issue": "'Successfully Held' formula is repeated across many headlines (89, 158, 159, 160, 291, 296) and sounds translated.",
+  "fix": "Use e.g. '13th Jingshi Forum on Functional Linguistics Held at BNU' or 'BNU Hosts ...'."
+ },
+ {
+  "id": 95,
+  "category": "unclear",
+  "issue": "'Vice President Kang Zhen' - vice president of what (BNU)?",
+  "fix": "'BNU Vice President Kang Zhen ...'."
+ },
+ {
+  "id": 98,
+  "category": "misleading_term",
+  "issue": "'sponsored by' implies funding; the intended meaning is publisher/host institution (also 100, 176, 178).",
+  "fix": "Use 'published by' or 'hosted by'."
+ },
+ {
+  "id": 100,
+  "category": "misleading_term",
+  "issue": "'national core academic journal' / 'core journal' is a Chinese classification unfamiliar to English readers (also 176, 178).",
+  "fix": "Explain, e.g. 'listed in the Chinese core journals index (CSSCI)'."
+ },
+ {
+  "id": 101,
+  "category": "fragment_or_wrong_label",
+  "issue": "Labels 101-116 are fragments of split names ('Russian', 'Studies', 'Functional', 'Linguistics', 'Curriculum &', 'Foreign', ...); reader cannot reconstruct centre names.",
+  "fix": "Render each centre name as one complete label."
+ },
+ {
+  "id": 105,
+  "category": "inconsistent",
+  "issue": "'East Asian', 'Comparative', 'Japanese ... Culture' appear as platform labels but no matching centres exist in the research platform list (142-148).",
+  "fix": "Check whether these are real centres and add them to the list, or remove."
+ },
+ {
+  "id": 108,
+  "category": "fragment_or_wrong_label",
+  "issue": "'Curriculum &' ends with a dangling ampersand.",
+  "fix": "Show full name."
+ },
+ {
+  "id": 109,
+  "category": "unclear",
+  "issue": "'FL' abbreviation not expanded.",
+  "fix": "Write 'Foreign Language'."
+ },
+ {
+  "id": 114,
+  "category": "fragment_or_wrong_label",
+  "issue": "'Foreign' alone (114, 116) is a meaningless fragment.",
+  "fix": "Show complete label."
+ },
+ {
+  "id": 117,
+  "category": "unclear",
+  "issue": "'Platform Users' is unclear: which platform?",
+  "fix": "Clarify or remove."
+ },
+ {
+  "id": 118,
+  "category": "misleading_term",
+  "issue": "'Party and Government Affairs' sounds like a government office, odd on an academic school site; also inconsistent with 'Party & Union'.",
+  "fix": "Align with the navigation term or explain."
+ },
+ {
+  "id": 119,
+  "category": "misleading_term",
+  "issue": "'Public Foreign Language Education' suggests education for the public; it means language courses for non-major students (also 472).",
+  "fix": "Use 'College Foreign Language Education (for non-majors)'."
+ },
+ {
+  "id": 120,
+  "category": "unclear",
+  "issue": "'Research Innovation Platform' is vague.",
+  "fix": "Name what it is (system/portal)."
+ },
+ {
+  "id": 124,
+  "category": "unclear",
+  "issue": "'Online Information Release Approval' is an internal workflow, confusing on a public site.",
+  "fix": "Rename e.g. 'Web Content Approval (staff only)'."
+ },
+ {
+  "id": 127,
+  "category": "format",
+  "issue": "Missing space: 'SchoolHighlights'.",
+  "fix": "'School Highlights'."
+ },
+ {
+  "id": 128,
+  "category": "format",
+  "issue": "'LinksConnect' run-together and unclear.",
+  "fix": "'Links'."
+ },
+ {
+  "id": 131,
+  "category": "unclear",
+  "issue": "'Zhonghe Xi Qin Scholarship' - unclear name structure (who is Zhonghe? Xi Qin?).",
+  "fix": "Give the established English name of the scholarship."
+ },
+ {
+  "id": 133,
+  "category": "unidiomatic",
+  "issue": "'Welcome to Join Us!' is non-idiomatic.",
+  "fix": "'BNU Russian: Join Us!' or 'Study Russian at BNU'."
+ },
+ {
+  "id": 136,
+  "category": "unidiomatic",
+  "issue": "'Internal Discussion' sounds odd in a headline.",
+  "fix": "'School Holds Seminar on Foreign Language Research'."
+ },
+ {
+  "id": 142,
+  "category": "inconsistent",
+  "issue": "US 'Center' (142-145) mixed with UK 'Centre' (121, 162, 165, 448) on the same site.",
+  "fix": "Pick one spelling (UK matches 'Programme', 'Organises')."
+ },
+ {
+  "id": 142,
+  "category": "logic_or_fact",
+  "issue": "Research platform list shows 4 centres and 3 institutes, but 422 says seven research institutes and five research centres.",
+  "fix": "Reconcile numbers or complete the list."
+ },
+ {
+  "id": 165,
+  "category": "inconsistent",
+  "issue": "'Translation Centre' hosts lectures but does not appear in the centres list; possibly same as 'MTI Education Center' (144).",
+  "fix": "Use one name for the unit."
+ },
+ {
+  "id": 152,
+  "category": "unclear",
+  "issue": "'Language Cognition, Quantitative Studies and Social Service Team' - 'Social Service' is unclear (language services?).",
+  "fix": "Clarify, e.g. 'Language Services'."
+ },
+ {
+  "id": 166,
+  "category": "unidiomatic",
+  "issue": "'English Used in Various Professions' sounds translated.",
+  "fix": "'English for Specific Purposes'."
+ },
+ {
+  "id": 168,
+  "category": "format",
+  "issue": "Lowercase 'principles' in a title-case headline.",
+  "fix": "'Principles of Peking Opera Translation'."
+ },
+ {
+  "id": 181,
+  "category": "unclear",
+  "issue": "'Micro-major' unclear to international readers.",
+  "fix": "'Minor Programme' or explain."
+ },
+ {
+  "id": 184,
+  "category": "fragment_or_wrong_label",
+  "issue": "'Halliday' given as surname only and listed under Faculty & Staff, which implies M.A.K. Halliday is staff; unclear role (visiting/honorary?).",
+  "fix": "Give full name and role, e.g. 'M.A.K. Halliday (Honorary Professor)'."
+ },
+ {
+  "id": 189,
+  "category": "fragment_or_wrong_label",
+  "issue": "'Xu Jun Shen Dan' merges two names into one entry.",
+  "fix": "Split into 'Xu Jun' and 'Shen Dan'."
+ },
+ {
+  "id": 192,
+  "category": "inconsistent",
+  "issue": "List claims alphabetical order but 'Lian Meili' (220) comes after 'Liu Yonghou' and 'Xie Yaqing' (251) after 'Xu Xuefeng'.",
+  "fix": "Re-sort the list."
+ },
+ {
+  "id": 269,
+  "category": "format",
+  "issue": "'Zhu Hongyu' appears after a breadcrumb (268), detached from the faculty list.",
+  "fix": "Keep it inside the alphabetical list."
+ },
+ {
+  "id": 277,
+  "category": "unidiomatic",
+  "issue": "'Welcome to Apply for the PhD Programme' is non-idiomatic.",
+  "fix": "'PhD Programme at BNU SFLL: Call for Applications'."
+ },
+ {
+  "id": 281,
+  "category": "misleading_term",
+  "issue": "'Summer Camp for Outstanding Students' sounds like a holiday camp; it is a recruitment/pre-admission programme (also 285, 287).",
+  "fix": "'Summer School for Prospective Graduate Students (Pre-admission)'; name consistently."
+ },
+ {
+  "id": 293,
+  "category": "format",
+  "issue": "Text begins with an invisible zero-width character before 'On'.",
+  "fix": "Remove the stray character."
+ },
+ {
+  "id": 295,
+  "category": "unclear",
+  "issue": "''Pilot Programme' Lecture' - unclear what the Pilot Programme is.",
+  "fix": "Explain or name the series fully."
+ },
+ {
+  "id": 297,
+  "category": "unclear",
+  "issue": "Headline 'Uniting for Development and Forging Ahead' gives no information (similarly 300, 303).",
+  "fix": "Make headlines say who did what."
+ },
+ {
+  "id": 298,
+  "category": "inconsistent",
+  "issue": "'Sichuan Admissions Group' vs 'BNU Sichuan Admissions Team' (305).",
+  "fix": "Use one term."
+ },
+ {
+  "id": 399,
+  "category": "logic_or_fact",
+  "issue": "1912 says 'The English Department was founded', then 1928 says it was 'renamed the Department of English' - renamed to the same name.",
+  "fix": "Give the actual earlier name (e.g. 'English Language Department of Beijing Higher Normal School')."
+ },
+ {
+  "id": 400,
+  "category": "logic_or_fact",
+  "issue": "Says the university 'became Beijing Normal University' in 1949, but the history implies an earlier institution name without explaining when BNU got its name; confusing.",
+  "fix": "Check date and clarify naming history."
+ },
+ {
+  "id": 403,
+  "category": "logic_or_fact",
+  "issue": "Japanese major 're-established' in 1972, but its original establishment is never mentioned.",
+  "fix": "Add the original founding date or say 'established'."
+ },
+ {
+  "id": 421,
+  "category": "unidiomatic",
+  "issue": "'talent cultivation' sounds translated (also 422 'talent-training bases').",
+  "fix": "'education of students' / 'training of graduates'."
+ },
+ {
+  "id": 422,
+  "category": "logic_or_fact",
+  "issue": "'over 100 full-time faculty members, comprising the Departments of ...' - faculty cannot comprise departments.",
+  "fix": "Split: 'The School has over 100 full-time faculty and comprises the Departments of ...'."
+ },
+ {
+  "id": 422,
+  "category": "unclear",
+  "issue": "'first-level discipline', 'second-level doctoral programmes', 'over 500 other students' are unclear to international readers; PhD applicants need the five programme names.",
+  "fix": "List the five doctoral programmes and explain 'other students'."
+ },
+ {
+  "id": 423,
+  "category": "unidiomatic",
+  "issue": "'with BNU characteristics' sounds translated.",
+  "fix": "'distinctive to BNU'."
+ },
+ {
+  "id": 440,
+  "category": "contact_info",
+  "issue": "Email domain typo 'bnu.du.cn'.",
+  "fix": "'dongying@bnu.edu.cn'."
+ },
+ {
+  "id": 456,
+  "category": "contact_info",
+  "issue": "Email domain typo 'bnu.du.cn'.",
+  "fix": "'wangyunli@bnu.edu.cn'."
+ },
+ {
+  "id": 442,
+  "category": "contact_info",
+  "issue": "'Director of Foreign Affairs' has no name - the key contact for visiting scholars.",
+  "fix": "Add the name (email suggests Zhang Jiayi)."
+ },
+ {
+  "id": 448,
+  "category": "unclear",
+  "issue": "'(under preparation)' - unclear whether the centre exists.",
+  "fix": "'(being established)' or remove."
+ },
+ {
+  "id": 454,
+  "category": "contact_info",
+  "issue": "Wang Yunli has no office location.",
+  "fix": "Add room number."
+ },
+ {
+  "id": 459,
+  "category": "contact_info",
+  "issue": "Zhang Lili's number equals the School's main number (50); unclear whether main line goes to accounting.",
+  "fix": "Confirm."
+ },
+ {
+  "id": 480,
+  "category": "contact_info",
+  "issue": "'Undergraduate Academic Secretary' has no name and uses zhangliqing@ email, the Office Director's (430).",
+  "fix": "Add name and correct email."
+ },
+ {
+  "id": 482,
+  "category": "contact_info",
+  "issue": "Zhang Qingxia has no title, phone or office.",
+  "fix": "Add role and contacts."
+ },
+ {
+  "id": 487,
+  "category": "contact_info",
+  "issue": "Graduate Academic Secretary - key contact for PhD applicants - has a numeric email that looks like a student ID and no office room.",
+  "fix": "Provide an official role mailbox and room."
+ },
+ {
+  "id": 497,
+  "category": "unclear",
+  "issue": "'Secondary Work Committee for Care of the Next Generation' is opaque.",
+  "fix": "Explain or omit."
+ },
+ {
+  "id": 501,
+  "category": "format",
+  "issue": "'Rear Main Building Building 1005' repeats 'Building'.",
+  "fix": "'Rear Main Building 1005'."
+ },
+ {
+  "id": 502,
+  "category": "contact_info",
+  "issue": "'Party Organisation Officer' has no name.",
+  "fix": "Add name."
+ },
+ {
+  "id": 504,
+  "category": "unclear",
+  "issue": "'Party Members' Home' is unclear.",
+  "fix": "Explain or omit."
+ },
+ {
+  "id": 508,
+  "category": "unidiomatic",
+  "issue": "'Graduate Daily Management' (also 520 'Undergraduate Daily Management') sounds translated.",
+  "fix": "'Graduate Student Affairs'."
+ },
+ {
+  "id": 511,
+  "category": "contact_info",
+  "issue": "Graduate affairs contact uses a personal qq.com address; looks unofficial.",
+  "fix": "Provide a bnu.edu.cn address."
+ },
+ {
+  "id": 513,
+  "category": "unidiomatic",
+  "issue": "'Student Ideological Education' may put off international readers.",
+  "fix": "'Student guidance' or omit."
+ },
+ {
+  "id": 517,
+  "category": "format",
+  "issue": "Room split across two entries: 'Rear Main Building' / 'Building 1005'.",
+  "fix": "Merge: 'Rear Main Building 1005'."
+ },
+ {
+  "id": 522,
+  "category": "misleading_term",
+  "issue": "'Conscription' looks alarming to foreign readers.",
+  "fix": "'Military Service Enlistment (Chinese students)'."
+ },
+ {
+  "id": 525,
+  "category": "contact_info",
+  "issue": "Personal 163.com email for official contact.",
+  "fix": "Use bnu.edu.cn address."
+ },
+ {
+  "id": 527,
+  "category": "contact_info",
+  "issue": "Department Director and Deputy Director (527, 531) have no names; email 534 has no role.",
+  "fix": "Add names and roles."
+ },
+ {
+  "id": 535,
+  "category": "contact_info",
+  "issue": "Department of Japanese contacts list only phone/email/room with no names or roles.",
+  "fix": "Add names and roles."
+ },
+ {
+  "id": 540,
+  "category": "contact_info",
+  "issue": "Department of Russian contacts (541-551) are just emails/phones without names or roles; unclear which department 545-551 belong to.",
+  "fix": "Add names, roles and department headings."
+ },
+ {
+  "id": 555,
+  "category": "unclear",
+  "issue": "'Recommended Foreign Language Students' - unclear admissions route (exam exemption?).",
+  "fix": "Explain, e.g. 'Exam-Exempt Recommended Admission'."
+ },
+ {
+  "id": 556,
+  "category": "logic_or_fact",
+  "issue": "Admissions page only lists 2022-2023 guides; no current or international/PhD applicant information.",
+  "fix": "Add current admissions guides, including for international applicants."
+ },
+ {
+  "id": 557,
+  "category": "inconsistent",
+  "issue": "'BNU 2022 Admissions Guide' vs 'BNU SFLL 2022 Admissions Guide' - unclear difference.",
+  "fix": "Clarify university vs School guide."
+ },
+ {
+  "id": 562,
+  "category": "inconsistent",
+  "issue": "'Journals' vs 'Academic Journals' (25).",
+  "fix": "Use one label."
+ }
+]

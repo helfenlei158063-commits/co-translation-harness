@@ -1,0 +1,53 @@
+# ============ 模型提供方 ============
+# API Key 一律放在环境变量里，不写进文件。DeepSeek、Gemini、通义千问都提供 OpenAI 兼容接口。
+[providers.openai]
+base_url = "https://api.openai.com/v1"
+api_key_env = "OPENAI_API_KEY"
+
+[providers.deepseek]
+base_url = "https://api.deepseek.com"
+api_key_env = "DEEPSEEK_API_KEY"
+
+[providers.gemini]
+base_url = "https://generativelanguage.googleapis.com/v1beta/openai"
+api_key_env = "GEMINI_API_KEY"
+
+[providers.qwen]          # 阿里云百炼（北京地域），国内可直连
+base_url = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+api_key_env = "DASHSCOPE_API_KEY"
+
+[providers.anthropic]
+base_url = "https://api.anthropic.com"
+api_key_env = "ANTHROPIC_API_KEY"
+format = "anthropic"
+
+# 也可以全部走 OpenRouter 一个 Key：base_url = "https://openrouter.ai/api/v1"，模型名写成 openai/gpt-6.1-sol 等。
+
+# ============ 角色与模型（预设） ============
+# 原则：初译、双语审校、目标读者三个角色来自三家不同厂商，避免同源偏差；
+#       语境核查要一次读完整个网站或整部片子，选上下文长、单价低的模型。
+[presets.zh2en]           # 汉译英（网站、纪录片）
+translator = { provider = "gemini",   model = "gemini-4-argon",  temperature = 0.3 }
+bilingual  = { provider = "deepseek", model = "deepseek-v4-pro", temperature = 0 }
+reader     = { provider = "openai",   model = "gpt-6.1-sol",     reasoning_effort = "medium" }
+context    = { provider = "deepseek", model = "deepseek-flash",  temperature = 0 }
+analyst    = { provider = "deepseek", model = "deepseek-flash",  temperature = 0.2 }
+
+[presets.en2zh]           # 英译汉（WEF 报告）
+translator = { provider = "openai",   model = "gpt-6.1-sol",     reasoning_effort = "medium" }
+bilingual  = { provider = "gemini",   model = "gemini-4-argon",  temperature = 0 }
+reader     = { provider = "deepseek", model = "deepseek-v4-pro", temperature = 0.2 }
+context    = { provider = "deepseek", model = "deepseek-flash",  temperature = 0 }
+analyst    = { provider = "deepseek", model = "deepseek-flash",  temperature = 0.2 }
+
+[presets.domestic]        # 只用国内可直连的服务（汉译英、英译汉均可）
+translator = { provider = "qwen",     model = "qwen3.8-max",     temperature = 0.3 }
+bilingual  = { provider = "deepseek", model = "deepseek-v4-pro", temperature = 0 }
+reader     = { provider = "deepseek", model = "deepseek-flash",  temperature = 0.2 }
+context    = { provider = "qwen",     model = "qwen3.8-max",     temperature = 0 }
+analyst    = { provider = "deepseek", model = "deepseek-flash",  temperature = 0.2 }
+
+[run]
+translate_batch_chars = 6000     # 每次送给初译模型的原文字符数
+review_chunk_chars = 60000       # 每次送给审校模型的字符数（超出则分块）
+parallel = true                  # 三个审校角色并行

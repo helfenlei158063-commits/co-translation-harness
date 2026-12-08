@@ -1,0 +1,10 @@
+preset = "zh2en"
+src_lang = "Chinese"
+tgt_lang = "English"
+tgt_code = "en"
+
+[rules]
+target_lang = "en"
+breadcrumb_prefix = "»"
+email_domains = ["bnu.edu.cn", "mail.bnu.edu.cn"]
+variant_groups = [["Centre", "Center"], ["Programme", "Program"], ["Organisation", "Organization"]]
