@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>多智能体协作翻译工作台</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE 工作台，沉稳克制 / IDEA 译稿审校单：原文、译文、批注、裁决四栏 / PICTURE 顶部六环节流程条，当前环节高亮
+   COLOUR 纸白底、墨色字、朱红批注色 / TYPE 思源宋体标题 + 思源黑体正文 / LAYOUT 左侧环节导航，右侧工作区 */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#15171a);--panel:light-dark(#fff,#1d2024);--ink:light-dark(#1b1d21,#e9e7e1);
+--mute:light-dark(#5f646d,#9aa0a8);--line:light-dark(#e2ded5,#2e3238);--red:light-dark(#b8322a,#ff7a6e);--red-bg:light-dark(#fbecea,#3a2422);
+--blue:light-dark(#1f5aa6,#86b4ff);--ok:light-dark(#2f7a46,#7fd39a);--chip:light-dark(#f1eee7,#262a30)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Noto Serif SC",serif;font-weight:600;line-height:1.15;margin:0}
+button,select,input,textarea{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:22px max(4vw,16px) 14px;border-bottom:1px solid var(--line);background:var(--panel)}
+header h1{font-size:clamp(24px,3vw,34px)}
+header p{margin:6px 0 0;color:var(--mute);max-width:80ch}
+.flow{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.flow button{border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:6px 14px;cursor:pointer;min-height:38px}
+.flow button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.flow button .n{display:inline-block;width:1.4em;font-weight:700}
+</style>
+<header>
+  <h1>多智能体协作翻译工作台</h1>
+  <p>原文分析 → 初译 → 规则检查 → 双语审校、目标读者、语境核查三个智能体并行 → 人工裁决 → 回写。智能体只负责标出问题，改不改由译者决定。填入各家模型的 API Key 即可使用，Key 只在你的浏览器里调用模型，不经过任何中间服务器。</p>
+  <nav class="flow" id="flow"></nav>
+</header>
+
+<style>
+main{padding:20px max(4vw,16px) 60px;max-width:1320px;margin:0 auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+.card h2{font-size:20px;margin-bottom:10px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.row>label{flex:1 1 180px}
+label{display:block;font-size:13px;color:var(--mute)}
+label>select,label>input,label>textarea{display:block;width:100%;margin-top:4px}
+select,input,textarea{background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:8px 10px;font-size:15px;min-height:40px}
+textarea{resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.btn{border:1px solid var(--ink);background:var(--panel);border-radius:8px;padding:8px 16px;cursor:pointer;min-height:42px}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.note{color:var(--mute);font-size:13px;margin:6px 0 0}
+.warn{color:var(--red)}
+.roles{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,1.6fr);gap:8px 12px;align-items:center}
+.roles .h{font-size:13px;color:var(--mute)}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.scroll{overflow-x:auto}
+pre.log{background:var(--chip);border-radius:8px;padding:12px;max-height:320px;overflow:auto;white-space:pre-wrap;font-size:13px;margin:10px 0 0}
+.hidden{display:none!important}
+.stat{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
+.stat span{background:var(--chip);border-radius:6px;padding:4px 10px;font-size:13px}
+@media(max-width:700px){.roles{grid-template-columns:minmax(0,1fr)}.roles .h{display:none}}
+</style>
+<main>
+<!-- 1 模型 -->
+<section class="card step" data-step="0">
+  <h2>模型名单与 API Key</h2>
+  <div class="row">
+    <label>使用方式<select id="mode">
+      <option value="mine">我的项目</option>
+      <option value="documentary">演示一：纪录片解说词（通用文本，无需 API Key）</option>
+      <option value="website">演示二：学院网站英文版（网页本地化，无需 API Key）</option>
+    </select></label>
+    <label>预设配置<select id="preset">
+      <option value="zh2en">推荐：汉译英，三家异源</option>
+      <option value="en2zh">推荐：英译汉，三家异源</option>
+      <option value="deepseek">只用 DeepSeek（一个 Key 即可）</option>
+      <option value="openrouter">只用 OpenRouter（一个 Key 调用多家模型）</option>
+    </select></label>
+    <label>导入模型名单 models.csv（role,provider,model,api_key）<input type="file" id="models" accept=".csv"></label>
+  </div>
+  <p class="note">异源分工：初译、双语审校、目标读者三个角色最好来自三家不同厂商，同一家模型的盲点不会在前后环节互相掩盖。</p>
+  <div class="roles" id="roles"></div>
+  <p class="note warn" id="samewarn"></p>
+  <h2 style="margin-top:16px;font-size:17px">API Key</h2>
+  <div class="keys" id="keys"></div>
+  <label style="margin-top:10px;display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="remember" style="min-height:auto;width:auto"> 在本浏览器中记住 Key（公用电脑不要勾选）</label>
+  <p class="note">OpenAI 官方接口通常不支持网页直接调用，GPT 系列建议通过 OpenRouter 使用；DeepSeek、Gemini、Anthropic 可直接调用。通义千问如遇跨域限制，同样可改走 OpenRouter。</p>
+</section>
+
+<!-- 2 原文 -->
+<section class="card step hidden" data-step="1">
+  <h2>原文与任务简报</h2>
+  <div id="demoinfo" class="note"></div>
+  <div id="srcbox">
+    <div class="row">
+      <label>文本类型<select id="ttype"><option value="general">通用文本（报告、论文、书籍、新闻）</option><option value="av">字幕与配音</option><option value="web">网页与软件界面</option></select></label>
+      <label>原文语言<select id="sl"><option value="zh">中文</option><option value="en">英文</option></select></label>
+      <label>译文语言<select id="tl"><option value="en">英文</option><option value="zh">中文</option></select></label>
+      <label>分段<select id="seg"><option value="sent">按句（保留段落编号）</option><option value="para">按段</option></select></label>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <label>上传原文（TXT、DOCX；或 TSV：id、src、tgt 三列，已有译文时直接审校）<input type="file" id="srcfile" accept=".txt,.docx,.tsv,.md"></label>
+    </div>
+    <label style="margin-top:10px">或粘贴原文<textarea id="srctext" rows="7" placeholder="每段一行"></textarea></label>
+    <p class="note" id="segcount"></p>
+    <button class="btn" id="analyze">① 原文分析，生成任务简报草稿</button>
+  </div>
+  <label style="margin-top:14px">任务简报（受众、用途、媒介条件、译名原则。智能体起草后请核改，所有智能体都会读到它）<textarea id="brief" rows="10"></textarea></label>
+  <label style="margin-top:10px">术语库（每行：原文,译文,备注）<textarea id="terms" rows="4" placeholder="后主楼,Rear Main Building,学校官网用法"></textarea></label>
+  <details style="margin-top:10px"><summary>规则参数</summary>
+    <div class="row" style="margin-top:8px">
+      <label>变体词组，全文应统一<input id="variants" value="Centre/Center; Programme/Program; organisation/organization"></label>
+      <label>邮箱域名白名单<input id="domains" placeholder="bnu.edu.cn"></label>
+      <label>每段长度上限（字幕与配音；英文按词）<input id="maxc" type="number" min="0" value="0"></label>
+    </div>
+  </details>
+</section>
+
+<!-- 3 运行 -->
+<section class="card step hidden" data-step="2">
+  <h2>初译、规则检查与并行审校</h2>
+  <div class="row"><button class="btn main" id="run">运行：初译（如需）→ 规则检查 → 三个审校智能体并行</button>
+  <button class="btn" id="rerun">只重跑审校</button></div>
+  <div class="stat" id="runstat"></div>
+  <pre class="log" id="log">尚未运行</pre>
+</section>
+
+<!-- 4 裁决 -->
+<style>
+.sheet{width:100%;border-collapse:collapse;font-size:14px}
+.sheet th{text-align:left;font-weight:500;color:var(--mute);border-bottom:1px solid var(--line);padding:6px}
+.sheet td{border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:top}
+.sheet .iss{color:var(--red);background:var(--red-bg);border-radius:6px;padding:6px 8px;white-space:pre-wrap;font-size:13px}
+.sheet .fix{color:var(--blue);white-space:pre-wrap;font-size:13px;margin-top:6px}
+.sheet .by{font-size:12px;color:var(--mute)}
+.sheet textarea,.sheet input,.sheet select{width:100%;font-size:14px;min-height:36px;padding:6px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+</style>
+<section class="card step hidden" data-step="3">
+  <h2>人工裁决</h2>
+  <p class="note">多个环节同时标出的排在前面。裁决选“采纳”时在“定稿译文”里写入修改后的译文；“退回”会带着问题说明交给初译智能体重译；“委托方”写入原文问题报告；需要沉淀的译名写在最后一栏（原文=>译文）。</p>
+  <div class="filters"><select id="filter"><option value="all">全部</option><option value="todo">未裁决</option><option value="done">已裁决</option></select><span class="stat" id="sheetstat"></span></div>
+  <div class="scroll"><table class="sheet stack"><thead><tr><th style="width:4%">id</th><th style="width:20%">原文</th><th style="width:20%">当前译文</th><th style="width:24%">问题与建议</th><th style="width:10%">裁决</th><th style="width:22%">理由 / 定稿译文 / 回写术语</th></tr></thead><tbody id="sheet"></tbody></table></div>
+  <div class="row" style="margin-top:12px"><button class="btn main" id="apply">保存裁决，生成定稿与报告</button></div>
+</section>
+
+<!-- 5 导出 -->
+<section class="card step hidden" data-step="4">
+  <h2>定稿与回写</h2>
+  <div class="stat" id="applystat"></div>
+  <div class="row" id="downloads"></div>
+  <div class="row" style="margin-top:12px"><button class="btn" id="redo">带着审校意见重译退回段落，并重新审校</button></div>
+  <h2 style="font-size:17px;margin-top:16px">模型调用记录</h2>
+  <pre class="log" id="usage"></pre>
+</section>
+<p class="note">开源代码与命令行版：<a href="https://github.com/helfenlei158063-commits/co-translation-harness">github.com/helfenlei158063-commits/co-translation-harness</a></p>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="core.js"></script>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ROLES = { analyst: "① 原文分析", translator: "② 初译", bilingual: "④ 双语审校", reader: "④ 目标读者（只读译文）", context: "④ 语境核查" };
+const PRESETS = {
+  zh2en: { analyst: ["deepseek", "deepseek-flash"], translator: ["gemini", "gemini-4-argon"], bilingual: ["deepseek", "deepseek-v4-pro"], reader: ["openrouter", "openai/gpt-6.1-sol"], context: ["deepseek", "deepseek-flash"] },
+  en2zh: { analyst: ["deepseek", "deepseek-flash"], translator: ["openrouter", "openai/gpt-6.1-sol"], bilingual: ["gemini", "gemini-4-argon"], reader: ["deepseek", "deepseek-v4-pro"], context: ["deepseek", "deepseek-flash"] },
+  deepseek: { analyst: ["deepseek", "deepseek-flash"], translator: ["deepseek", "deepseek-v4-pro"], bilingual: ["deepseek", "deepseek-v4-pro"], reader: ["deepseek", "deepseek-flash"], context: ["deepseek", "deepseek-flash"] },
+  openrouter: { analyst: ["openrouter", "deepseek/deepseek-v4-flash"], translator: ["openrouter", "google/gemini-4-argon"], bilingual: ["openrouter", "deepseek/deepseek-v4-pro"], reader: ["openrouter", "openai/gpt-6.1-sol"], context: ["openrouter", "deepseek/deepseek-v4-flash"] },
+};
+const STEPS = ["模型", "原文与简报", "初译与审校", "人工裁决", "定稿与回写"];
+const S = { roles: {}, keys: {}, segs: [], layout: [], reviews: {}, sheet: [], usage: [], prompts: null, demo: null, applied: null };
+let LS = null; try { LS = window.localStorage; } catch (e) {}
+
+// ---------- 导航 ----------
+function go(i) {
+  document.querySelectorAll(".step").forEach((s) => s.classList.toggle("hidden", +s.dataset.step !== i));
+  document.querySelectorAll("#flow button").forEach((b, k) => b.classList.toggle("on", k === i));
+  if (location.hash !== "#step-" + (i + 1)) history.replaceState(null, "", "#step-" + (i + 1));
+}
+$("flow").innerHTML = STEPS.map((t, i) => `<button type="button"><span class="n">${i + 1}</span>${t}</button>`).join("");
+document.querySelectorAll("#flow button").forEach((b, i) => b.addEventListener("click", () => go(i)));
+
+// ---------- 模型名单 ----------
+function renderRoles() {
+  const opts = Object.entries(MAT.PROVIDERS).map(([k, p]) => `<option value="${k}">${esc(p.label)}</option>`).join("");
+  $("roles").innerHTML = `<div class="h">角色</div><div class="h">厂商</div><div class="h">模型名</div>` +
+    Object.entries(ROLES).map(([r, l]) => `<div>${l}</div><select data-r="${r}" class="rp">${opts}</select><input data-r="${r}" class="rm" value="${esc(S.roles[r].model)}">`).join("");
+  document.querySelectorAll(".rp").forEach((el) => { el.value = S.roles[el.dataset.r].provider; el.onchange = () => { S.roles[el.dataset.r].provider = el.value; renderKeys(); warnSame(); }; });
+  document.querySelectorAll(".rm").forEach((el) => (el.oninput = () => (S.roles[el.dataset.r].model = el.value.trim())));
+  renderKeys(); warnSame();
+}
+function warnSame() {
+  const t = S.roles.translator.provider;
+  const same = ["bilingual", "reader"].filter((r) => S.roles[r].provider === t && S.roles[r].model === S.roles.translator.model).map((r) => ROLES[r]);
+  $("samewarn").textContent = same.length ? same.join("、") + " 与初译是同一个模型，建议换一家，以免同源偏差。" : "";
+}
+function renderKeys() {
+  const used = [...new Set(Object.values(S.roles).map((r) => r.provider))];
+  $("keys").innerHTML = used.map((p) => { const P = MAT.PROVIDERS[p];
+    return `<label>${esc(P.label)}${P.key ? ` · <a href="${P.key}" target="_blank" rel="noopener">获取 Key</a>` : ""}<input type="password" data-k="${p}" value="${esc(S.keys[p] || "")}" autocomplete="off"></label>` +
+      (p === "custom" ? `<label>接口地址（OpenAI 兼容，如 https://xxx/v1）<input data-k="custom_base" value="${esc(S.keys.custom_base || "")}"></label>` : ""); }).join("");
+  document.querySelectorAll("[data-k]").forEach((el) => (el.oninput = () => { S.keys[el.dataset.k] = el.value.trim(); saveKeys(); }));
+}
+function saveKeys() { try { if ($("remember").checked) LS.setItem("mat_keys", JSON.stringify(S.keys)); else LS.removeItem("mat_keys"); } catch (e) {} }
+function applyPreset(name) { for (const [r, [p, m]] of Object.entries(PRESETS[name])) S.roles[r] = { provider: p, model: m, temperature: r === "translator" ? 0.3 : 0.1 }; renderRoles(); }
+$("preset").onchange = () => applyPreset($("preset").value);
+$("remember").onchange = saveKeys;
+$("models").onchange = async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  const lines = (await f.text()).trim().split(/\r?\n/), head = lines.shift().split(",").map((x) => x.trim());
+  for (const l of lines) { const c = l.split(","), o = Object.fromEntries(head.map((h, i) => [h, (c[i] || "").trim()]));
+    if (S.roles[o.role]) S.roles[o.role] = { ...S.roles[o.role], provider: o.provider, model: o.model };
+    if (o.api_key) S.keys[o.provider] = o.api_key; }
+  renderRoles();
+};
+
+// ---------- 原文 ----------
+async function readFile(f) {
+  if (/\.docx$/i.test(f.name)) {
+    const zip = await JSZip.loadAsync(await f.arrayBuffer()), xml = await zip.file("word/document.xml").async("string");
+    return (xml.match(/<w:p[ >][\s\S]*?<\/w:p>/g) || []).map((p) => (p.match(/<w:t[^>]*>([^<]*)<\/w:t>/g) || []).map((t) => t.replace(/<[^>]+>/g, "")).join("")).join("\n");
+  }
+  return await f.text();
+}
+function buildSegs() {
+  if (S.demo) return;
+  const txt = $("srctext").value;
+  if (S.tsv) S.segs = S.tsv;
+  else S.segs = MAT.segment(txt, $("seg").value).map((x, k) => ({ id: String(k + 1), src: x.src, tgt: "", group: x.group }));
+  $("segcount").textContent = S.segs.length ? `共 ${S.segs.length} 段` : "";
+}
+$("srcfile").onchange = async (e) => {
+  const f = e.target.files[0]; if (!f) return; S.tsv = null;
+  const t = await readFile(f);
+  if (/\.tsv$/i.test(f.name)) {
+    const [h, ...rows] = t.trim().split(/\r?\n/), H = h.split("\t");
+    S.tsv = rows.map((r, k) => { const c = r.split("\t"), o = Object.fromEntries(H.map((x, i) => [x, c[i] || ""])); return { id: o.id || String(k + 1), src: o.src, tgt: o.tgt || "", group: o.group || "" }; });
+  } else $("srctext").value = t;
+  buildSegs();
+};
+["srctext", "seg"].forEach((id) => $(id).addEventListener("input", () => { S.tsv = null; buildSegs(); }));
+$("ttype").onchange = () => { $("maxc").value = $("ttype").value === "av" ? 110 : 0; };
+function cfg() {
+  if (S.demo) return { ...S.demo.rules, target_lang: S.demo.rules.target_lang || S.demo.tgt, src_lang: S.demo.src };
+  const c = { target_lang: $("tl").value, src_lang: $("sl").value,
+    email_domains: $("domains").value.split(",").map((x) => x.trim()).filter(Boolean),
+    variant_groups: $("variants").value.split(";").filter((g) => g.includes("/")).map((g) => g.split("/").map((w) => w.trim())) };
+  if ($("ttype").value === "web") Object.assign(c, { breadcrumb_prefix: "»", min_ratio: 0.3 });
+  if (+$("maxc").value) c.max_chars = +$("maxc").value;
+  return c;
+}
+const LANG = { zh: "Chinese", en: "English" };
+const termbase = () => $("terms").value.split(/\r?\n/).map((l) => l.split(",")).filter((c) => c[0] && c[1]).map((c) => ({ src: c[0].trim(), tgt: c[1].trim(), note: (c[2] || "").trim() }));
+
+// ---------- 模型调用 ----------
+function log(s) { $("log").textContent = ($("log").textContent === "尚未运行" ? "" : $("log").textContent) + s + "\n"; $("log").scrollTop = 1e9; }
+async function ask(role, system, user) {
+  const r = await MAT.callLLM(S.roles[role], system, user, S.keys);
+  S.usage.push({ role, ...r.usage }); renderUsage(); return r.text;
+}
+function renderUsage() { $("usage").textContent = S.usage.map((u) => `${u.role}\t${u.provider}/${u.model}\t${u.seconds.toFixed(1)} 秒\t输入 ${u.input ?? "-"}\t输出 ${u.output ?? "-"}`).join("\n") || "暂无"; }
+async function prompts() { if (!S.prompts) S.prompts = await (await fetch("data/prompts.json")).json(); return S.prompts; }
+
+$("analyze").onclick = async () => {
+  buildSegs(); if (!S.segs.length) return alertBox("请先粘贴或上传原文");
+  const P = await prompts(); $("analyze").disabled = true; $("analyze").textContent = "分析中……";
+  try { $("brief").value = await ask("analyst", "You are a senior translation project manager.",
+      MAT.fill(P.analyst, { src_lang: LANG[$("sl").value], tgt_lang: LANG[$("tl").value], source: S.segs.map((v) => v.src).join("\n").slice(0, 60000) })); }
+  catch (e) { alertBox(e.message); }
+  $("analyze").disabled = false; $("analyze").textContent = "① 原文分析，生成任务简报草稿";
+};
+function alertBox(m) { $("segcount").innerHTML = `<span class="warn">${esc(m)}</span>`; log("出错：" + m); }
+
+async function translate(ids, notes) {
+  const P = await prompts(), brief = $("brief").value, tb = termbase(), byId = Object.fromEntries(S.segs.map((v) => [v.id, v]));
+  const batches = MAT.chunks(ids.map((i) => `${i}\t${byId[i].src}`), 6000);
+  for (let b = 0; b < batches.length; b++) {
+    const text = batches[b].join("\n");
+    const terms = tb.filter((t) => text.includes(t.src)).map((t) => `${t.src} = ${t.tgt}; ${t.note}`).join("\n") || "(none)";
+    const nt = notes ? "Reviewer notes for these segments (address them):\n" + batches[b].map((l) => { const i = l.split("\t")[0]; return `${i}: ${notes[i] || ""}`; }).join("\n") : "";
+    const res = MAT.parseJSON(await ask("translator", "You are a professional translator. Output JSON only.",
+      MAT.fill(P.translator, { brief, terms, src_lang: LANG[cfg().src_lang], tgt_lang: LANG[cfg().target_lang], segments: text, retranslate_notes: nt })));
+    for (const it of res.translations) if (byId[String(it.id)]) byId[String(it.id)].tgt = it.tgt;
+    log(`② 初译批次 ${b + 1}/${batches.length}：${batches[b].length} 段`);
+  }
+}
+async function reviewer(role) {
+  if (S.demo) { const r = S.demo.replay[role]; if (!r) { log(`   演示数据中没有${MAT.LABEL[role]}的输出，跳过`); return []; } return r.map((x) => ({ ...x, id: String(x.id) })); }
+  const P = await prompts(), items = [];
+  const tmpl = { bilingual: P.reviewer_bilingual, reader: P.reviewer_reader, context: P.reviewer_context }[role];
+  for (const batch of MAT.chunks(MAT.view(S.segs, role, S.layout), 60000)) {
+    const res = MAT.parseJSON(await ask(role, "You are a careful translation reviewer. Output JSON only.",
+      MAT.fill(tmpl, { brief: $("brief").value, tgt_lang: LANG[cfg().target_lang], segments: batch.join("\n") })));
+    res.forEach((it) => items.push({ ...it, id: String(it.id) }));
+  }
+  return items;
+}
+async function review() {
+  S.reviews = { rules: MAT.checkRules(S.segs, cfg(), termbase()) };
+  log(`③ 规则检查：${S.reviews.rules.length} 条`);
+  const t0 = Date.now();
+  const res = await Promise.allSettled(["bilingual", "reader", "context"].map(async (r) => [r, await reviewer(r)]));
+  for (const x of res) {
+    if (x.status === "fulfilled") { S.reviews[x.value[0]] = x.value[1]; log(`④ ${MAT.LABEL[x.value[0]]}：${x.value[1].length} 条`); }
+    else log("④ 出错：" + x.reason.message);
+  }
+  log(`   并行审校用时 ${((Date.now() - t0) / 1000).toFixed(1)} 秒`);
+  S.sheet = MAT.mergeSheet(S.segs, S.reviews); renderSheet();
+  log(`⑤ 裁决表：${S.sheet.length} 条待裁决`);
+  $("runstat").innerHTML = Object.entries(S.reviews).map(([k, v]) => `<span>${MAT.LABEL[k]} ${v.length}</span>`).join("") + `<span>待裁决 ${S.sheet.length}</span>`;
+}
+$("run").onclick = async () => {
+  buildSegs(); if (!S.segs.length) { go(1); return alertBox("请先准备原文"); }
+  if (!S.demo && !$("brief").value.trim()) { go(1); return alertBox("请先生成并核改任务简报"); }
+  $("run").disabled = true; $("log").textContent = "";
+  try {
+    const todo = S.segs.filter((v) => !v.tgt).map((v) => v.id);
+    if (todo.length) await translate(todo); else log("② 已有译文，跳过初译（审校模式）");
+    await review(); go(3);
+  } catch (e) { log("出错：" + e.message); }
+  $("run").disabled = false;
+};
+$("rerun").onclick = async () => { $("rerun").disabled = true; try { await review(); } catch (e) { log("出错：" + e.message); } $("rerun").disabled = false; };
+
+// ---------- 裁决 ----------
+function renderSheet() {
+  const f = $("filter").value;
+  $("sheet").innerHTML = S.sheet.map((r, k) => ({ r, k })).filter(({ r }) => f === "all" || (f === "todo" ? !r.decision : !!r.decision))
+    .map(({ r, k }) => `<tr><td>${esc(r.id)}<div class="by">${esc(r.by.join("、"))}</div></td><td>${esc(r.src)}</td><td>${esc(r.tgt)}</td>
+    <td><div class="iss">${esc(r.issues.join("\n"))}</div>${r.fixes.length ? `<div class="fix">${esc(r.fixes.join("\n"))}</div>` : ""}</td>
+    <td><select data-k="${k}" data-f="decision">${["", "采纳", "退回", "委托方", "误报"].map((d) => `<option${d === r.decision ? " selected" : ""}>${d}</option>`).join("")}</select></td>
+    <td><input data-k="${k}" data-f="reason" placeholder="理由" value="${esc(r.reason)}"><textarea data-k="${k}" data-f="final" rows="2" placeholder="定稿译文（采纳时填写）">${esc(r.final)}</textarea><input data-k="${k}" data-f="term" placeholder="回写术语：原文=>译文" value="${esc(r.term)}"></td></tr>`).join("");
+  document.querySelectorAll("#sheet [data-k]").forEach((el) => el.addEventListener(el.tagName === "SELECT" ? "change" : "input", () => {
+    const r = S.sheet[+el.dataset.k]; r[el.dataset.f] = el.value;
+    if (el.dataset.f === "decision" && el.value === "采纳" && !r.final) { r.final = r.tgt; renderSheet(); }
+    sheetStat(); }));
+  sheetStat();
+}
+function sheetStat() { const c = {}; S.sheet.forEach((r) => (c[r.decision || "未裁决"] = (c[r.decision || "未裁决"] || 0) + 1));
+  $("sheetstat").innerHTML = Object.entries(c).map(([k, v]) => `<span>${k} ${v}</span>`).join(""); }
+$("filter").onchange = renderSheet;
+
+// ---------- 定稿与回写 ----------
+function dl(name, text, mime) {
+  const a = document.createElement("a"); a.className = "btn"; a.textContent = name;
+  a.href = URL.createObjectURL(new Blob(["﻿" + text], { type: mime || "text/plain;charset=utf-8" })); a.download = name; return a;
+}
+const csvq = (x) => `"${String(x ?? "").replace(/"/g, '""')}"`;
+$("apply").onclick = () => {
+  const final = Object.fromEntries(S.segs.map((v) => [v.id, v.tgt])), redo = {}, client = [], terms = [], stat = {};
+  for (const r of S.sheet) {
+    stat[r.decision || "未裁决"] = (stat[r.decision || "未裁决"] || 0) + 1;
+    if (r.decision === "采纳" && r.final.trim()) final[r.id] = r.final.trim();
+    if (r.decision === "退回") redo[r.id] = r.issues.join(" ") + " " + r.reason;
+    if (r.decision === "委托方") client.push(r);
+    if (r.term.includes("=>")) { const [a, b] = r.term.split("=>"); terms.push({ src: a.trim(), tgt: b.trim(), note: r.reason }); }
+  }
+  if (terms.length) $("terms").value = ($("terms").value.trim() + "\n" + terms.map((t) => `${t.src},${t.tgt},${t.note}`).join("\n")).trim();
+  S.applied = { redo };
+  const D = $("downloads"); D.innerHTML = "";
+  D.append(dl("定稿 final.tsv", "id\tsrc\ttgt\n" + S.segs.map((v) => `${v.id}\t${v.src}\t${final[v.id]}`).join("\n")));
+  D.append(dl("定稿纯文本 final.txt", S.segs.map((v) => final[v.id]).join("\n")));
+  D.append(dl("委托方报告 client_report.md", "# 原文内容问题（请委托方确认）\n\n" + client.map((r) => `- 【${r.id}】${r.src}\n  问题：${r.issues[0]}\n  译者说明：${r.reason}`).join("\n")));
+  D.append(dl("裁决表 sheet.csv", "id,原文,当前译文,标出环节,问题,修改建议,裁决,理由,定稿译文,回写术语\n" +
+    S.sheet.map((r) => [r.id, r.src, r.tgt, r.by.join("、"), r.issues.join("\n"), r.fixes.join("\n"), r.decision, r.reason, r.final, r.term].map(csvq).join(",")).join("\n"), "text/csv;charset=utf-8"));
+  D.append(dl("术语库 termbase.csv", "src,tgt,note\n" + termbase().map((t) => [t.src, t.tgt, t.note].map(csvq).join(",")).join("\n"), "text/csv;charset=utf-8"));
+  D.append(dl("裁决台账 ledger.json", JSON.stringify(S.sheet.map((r) => ({ id: r.id, decision: r.decision, reason: r.reason, flagged_by: r.by, time: new Date().toLocaleString() })), null, 1)));
+  $("applystat").innerHTML = Object.entries(stat).map(([k, v]) => `<span>${k} ${v}</span>`).join("") + `<span>回写术语 ${terms.length}</span>`;
+  $("redo").disabled = !Object.keys(redo).length || !!S.demo; go(4);
+};
+$("redo").onclick = async () => {
+  go(2); $("log").textContent = "";
+  try { await translate(Object.keys(S.applied.redo), S.applied.redo); await review(); go(3); } catch (e) { log("出错：" + e.message); }
+};
+
+// ---------- 演示 ----------
+$("mode").onchange = async () => {
+  const m = $("mode").value; S.reviews = {}; S.sheet = []; renderSheet(); $("log").textContent = "尚未运行";
+  if (m === "mine") { S.demo = null; $("srcbox").classList.remove("hidden"); $("demoinfo").textContent = ""; buildSegs(); return; }
+  const d = await (await fetch(`data/demo_${m}.json`)).json();
+  S.demo = d; S.segs = d.segments.map((v) => ({ ...v })); S.layout = d.layout || [];
+  $("brief").value = d.brief; $("terms").value = d.termbase.map((t) => `${t.src},${t.tgt},${t.note || ""}`).join("\n");
+  $("srcbox").classList.add("hidden");
+  $("demoinfo").textContent = (m === "documentary" ? "演示一：《永乐大典》纪录片解说词 7 段，GPT-6.1 Sol 初译；双语审校与目标观众两个智能体的意见" :
+    "演示二：北京师范大学外国语言文学学院英文站 563 条终稿；三个审校智能体的意见") + "为论文盲测时保存的输出，回放时不调用 API。请到第 3 步运行。";
+  go(1);
+};
+
+// ---------- 启动 ----------
+try { const k = JSON.parse(LS.getItem("mat_keys") || "null"); if (k) { S.keys = k; $("remember").checked = true; } } catch (e) {}
+applyPreset("zh2en"); renderUsage();
+const h = (location.hash.match(/^#step-(\d)$/) || [])[1]; go(h ? Math.min(4, +h - 1) : 0);
+}
+</script>
+</body>
+</html>
