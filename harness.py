@@ -129,7 +129,8 @@ def run_reviewer(P, args, role):
     c = client(P, args); items = []
     limit = 10**9 if args.replay else P["cfg"]["run"]["review_chunk_chars"]   # 回放时整份一次读入
     for b, batch in enumerate(chunks(view(P, role), limit)):
-        prompt = tmpl.format(brief=P["brief"], tgt_lang=P["pcfg"]["tgt_lang"], segments="\n".join(batch))
+        prompt = tmpl.format(brief=P["brief"], tgt_lang=P["pcfg"]["tgt_lang"], segments="\n".join(batch),
+                             taxonomy=(ROOT / "prompts/taxonomy.md").read_text(encoding="utf-8"))
         try:
             raw = c.chat(role, P["roles"][role], "You are a careful translation reviewer. Output JSON only.",
                          prompt, replay_key=role if b == 0 else f"{role}_{b}")
@@ -157,28 +158,38 @@ def cmd_review(P, args):
 # ---------- ⑤ 裁决表 ----------
 def cmd_sheet(P, args):
     merged = collections.OrderedDict()
+    stats = {t: collections.Counter() for t in rules.TYPES}
     for role in ["rules"] + REVIEWERS:
         f = P["work"] / f"review_{role}.json"
         if not f.exists(): continue
         for it in json.loads(f.read_text(encoding="utf-8")):
             i = str(it["id"])
             if i not in P["segs"]: continue
-            m = merged.setdefault(i, {"by": [], "issues": [], "fixes": []})
+            m = merged.setdefault(i, {"by": [], "issues": [], "fixes": [], "types": []})
+            ty = rules.type_of(it)
+            if ty not in m["types"]: m["types"].append(ty)
+            stats[ty][role] += 1
             if LABEL[role] not in m["by"]: m["by"].append(LABEL[role])
-            m["issues"].append(f"[{LABEL[role]}/{it.get('category','')}/{it.get('severity','')}] {it.get('issue','')}")
+            m["issues"].append(f"[{ty}·{LABEL[role]}/{it.get('subtype') or it.get('category','')}] {it.get('issue','')}")
             if it.get("fix"): m["fixes"].append(f"[{LABEL[role]}] {it['fix']}")
     order = list(P["segs"])
     rows = sorted(merged.items(), key=lambda kv: (-len(kv[1]["by"]), order.index(kv[0])))
     path = P["work"] / "sheet.csv"
     with open(path, "w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["id", "原文", "当前译文", "标出环节数", "标出环节", "问题", "修改建议",
+        w.writerow(["id", "原文", "当前译文", "误译类型", "标出环节数", "标出环节", "问题", "修改建议",
                     "裁决(采纳/退回/委托方/误报)", "理由", "定稿译文", "写入术语库(原文=>译文)"])
         for i, m in rows:
             s = P["segs"][i]
-            w.writerow([i, s["src"], s["tgt"], len(m["by"]), "、".join(m["by"]),
+            w.writerow([i, s["src"], s["tgt"], "、".join(m["types"]), len(m["by"]), "、".join(m["by"]),
                         "\n".join(m["issues"]), "\n".join(m["fixes"]), "", "", "", ""])
     print(f"⑤ 裁决表：{len(rows)} 条待裁决 → {path}（多个环节同时标出的排在前面）")
+    roles = ["rules"] + REVIEWERS; total = sum(sum(c.values()) for c in stats.values()) or 1
+    with open(P["work"] / "type_stats.csv", "w", encoding="utf-8-sig", newline="") as f:
+        w = csv.writer(f); w.writerow(["误译类型"] + [LABEL[r] for r in roles] + ["合计", "占比"])
+        for t in rules.TYPES:
+            n = sum(stats[t].values()); w.writerow([t] + [stats[t][r] for r in roles] + [n, f"{n/total:.1%}"])
+    print("   按五类误译统计（标记条数）：" + "；".join(f"{t} {sum(stats[t].values())}" for t in rules.TYPES) + " → work/type_stats.csv")
 
 # ---------- ⑤⑥ 应用裁决与回写 ----------
 def cmd_apply(P, args):

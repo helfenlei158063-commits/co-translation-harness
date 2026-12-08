@@ -50,6 +50,33 @@ def _nums(s):
                lambda m: str(int(round(float(m.group(1)) * _MULT[m.group(2)]))), s)
     return sorted(set(float(x) for x in re.findall(r"\d+(?:\.\d+)?", s)))
 
+# 五类误译（论文第 2 节）：每条标记归入其中一类
+TYPES = ["形式", "表达", "语义与术语", "语境与事实", "功能"]
+TYPE_OF = {
+    # 形式：学术标记丢失、信息单元遗漏、数字与格式
+    "empty": "形式", "untranslated": "形式", "footnote": "形式", "number": "形式", "url_email": "形式", "email": "形式",
+    "duplicate": "形式", "spacing": "形式", "residue": "形式", "punctuation": "形式", "brackets": "形式",
+    "too_short": "形式", "too_long": "形式", "breadcrumb": "形式", "question_count": "形式", "omission": "形式",
+    "addition": "形式", "mismatch": "形式", "format": "形式", "fragment": "形式", "layout": "形式", "omission_repetition": "形式",
+    # 表达：定语堆叠、被动翻译腔、一逗到底
+    "fluency": "表达", "unidiomatic": "表达", "de_stacking": "表达", "passive": "表达", "run_on": "表达", "unclear": "表达",
+    # 语义与术语：词义误判、术语译名偏离、译名并列
+    "accuracy": "语义与术语", "terminology": "语义与术语", "consistency": "语义与术语", "inconsistent": "语义与术语",
+    "variant": "语义与术语", "termbase": "语义与术语", "term_consistency": "语义与术语", "misleading_term": "语义与术语",
+    "parallel_terms": "语义与术语", "term_culture": "语义与术语",
+    # 语境与事实：时间线、来源、事实过时、前后矛盾
+    "logic_or_fact": "语境与事实", "contradiction": "语境与事实", "source_fact": "语境与事实", "number_date": "语境与事实",
+    "cross_reference": "语境与事实", "timeline_logic": "语境与事实", "cross_group_inconsistency": "语境与事实",
+    "contact": "语境与事实", "fact": "语境与事实", "added_source": "语境与事实", "misleading": "语境与事实",
+    # 功能：受众与媒介
+    "too_long_to_voice": "功能", "number_density": "功能", "unexplained": "功能", "unexplained_transliteration": "功能",
+    "name_or_term": "功能", "audience": "功能",
+}
+def type_of(item):
+    """优先用智能体给出的 type，其次按类别映射，最后归入表达。"""
+    t = (item.get("type") or "").strip()
+    return t if t in TYPES else TYPE_OF.get(item.get("category", ""), "表达")
+
 SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹"
 PAIRS = [("“", "”"), ("（", "）"), ("《", "》"), ("(", ")"), ("[", "]")]
 
@@ -109,6 +136,35 @@ def check(segs, cfg, termbase):
         for a, b in PAIRS:
             if t.count(a) != t.count(b) and s.count(a) == s.count(b):
                 out.append((i, "brackets", f"译文中 {a}{b} 不成对")); break
+        # 信息单元：问句数量（如角色提问列表整组漏译）
+        qs, qt = len(re.findall(r"[?？]", s)), len(re.findall(r"[?？]", t))
+        if qs != qt and qs + qt >= 1:
+            out.append((i, "question_count", f"问句数量不一致（原文 {qs}，译文 {qt}），可能漏译或增译"))
+        # 来源标注：译文出现原文没有的来源说明
+        src_lab = re.search(r"(?:来源|資料來源|Source)\s*[:：|｜](.*)", s, re.I)
+        tgt_lab = re.search(r"(?:来源|資料來源|Source)\s*[:：|｜](.*)", t, re.I)
+        if tgt_lab and not src_lab:
+            out.append((i, "added_source", "译文增加了原文没有的来源标注，请核对原报告"))
+        elif tgt_lab and src_lab:
+            acr = re.findall(r"\b[A-Z]{2,6}\b", src_lab.group(1))
+            if acr and not any(a in tgt_lab.group(1) for a in acr):
+                out.append((i, "added_source", f"译文的来源标注与原文（{'、'.join(acr)}）不符"))
+        if tl == "zh":
+            for clause in re.split(r"[，。；！？]", t):
+                if clause.count("的") >= 3:
+                    out.append((i, "de_stacking", f"定语堆叠：一个分句中有 {clause.count('的')} 个“的”")); break
+            if "被" in t and not re.search(r"\b(is|are|was|were|be|been|being)\s+\w+(ed|en)\b", s):
+                out.append((i, "passive", "原文不是被动结构，译文用了“被”，可能是被动翻译腔"))
+            for sent in re.split(r"[。！？]", t):
+                if sent.count("，") >= 6 or (sent.count("，") >= 4 and len(sent) >= 60):
+                    out.append((i, "run_on", f"长句一逗到底（一句中有 {sent.count('，')} 个逗号）")); break
+            m = re.search(r"([\u4e00-\u9fff]{2,8})（([\u4e00-\u9fff]{2,8})）", t)
+            if m and not re.search(re.escape(m.group(2)), s):
+                out.append((i, "parallel_terms", f"“{m.group(0)}”括号内并列两个译名，需择一统一"))
+        if tl == "en":
+            for sent in re.split(r"(?<=[.!?])\s+", t):
+                if len(sent.split()) > cfg.get("max_sentence_words", 45):
+                    out.append((i, "run_on", f"句子过长（{len(sent.split())} 词），可考虑拆分")); break
         # 长度比异常
         r = _ratio(s, t, sl, tl)
         if r is not None and r < cfg.get("min_ratio", 0.45):

@@ -54,6 +54,19 @@
     return v.sort((a, b) => a - b);
   }
 
+  // ---------------- 五类误译（论文第 2 节） ----------------
+  const TYPES = ["形式", "表达", "语义与术语", "语境与事实", "功能"];
+  const TYPE_OF = {};
+  const _T = {
+    "形式": "empty untranslated footnote number url_email email duplicate spacing residue punctuation brackets too_short too_long breadcrumb question_count omission addition mismatch format fragment layout omission_repetition",
+    "表达": "fluency unidiomatic de_stacking passive run_on unclear",
+    "语义与术语": "accuracy terminology consistency inconsistent variant termbase term_consistency misleading_term parallel_terms term_culture",
+    "语境与事实": "logic_or_fact contradiction source_fact number_date cross_reference timeline_logic cross_group_inconsistency contact fact added_source misleading",
+    "功能": "too_long_to_voice number_density unexplained unexplained_transliteration name_or_term audience",
+  };
+  for (const [t, cs] of Object.entries(_T)) cs.split(" ").forEach((c) => (TYPE_OF[c] = t));
+  const typeOf = (it) => (TYPES.includes((it.type || "").trim()) ? it.type.trim() : TYPE_OF[it.category] || "表达");
+
   // ---------------- 规则检查 ----------------
   const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
   const PAIRS = [["“", "”"], ["（", "）"], ["《", "》"], ["(", ")"], ["[", "]"]];
@@ -96,6 +109,22 @@
       if (tl === "en" && /[一-鿿]/.test(t)) add(i, "residue", "英文译文中残留中文字符");
       if (tl === "zh" && /[一-鿿][,;:?!][一-鿿]|[一-鿿]\s*\.\s*$/.test(t)) add(i, "punctuation", "中文译文中使用了半角标点");
       for (const [a, b] of PAIRS) if (cnt(t, a) !== cnt(t, b) && cnt(s, a) === cnt(s, b)) { add(i, "brackets", `译文中 ${a}${b} 不成对`); break; }
+      const qs = (s.match(/[?？]/g) || []).length, qt = (t.match(/[?？]/g) || []).length;
+      if (qs !== qt) add(i, "question_count", `问句数量不一致（原文 ${qs}，译文 ${qt}），可能漏译或增译`);
+      const LAB = /(?:来源|資料來源|Source)\s*[:：|｜](.*)/i, sl_ = s.match(LAB), tl_ = t.match(LAB);
+      if (tl_ && !sl_) add(i, "added_source", "译文增加了原文没有的来源标注，请核对原报告");
+      else if (tl_ && sl_) { const acr = sl_[1].match(/\b[A-Z]{2,6}\b/g) || [];
+        if (acr.length && !acr.some((a) => tl_[1].includes(a))) add(i, "added_source", `译文的来源标注与原文（${acr.join("、")}）不符`); }
+      if (tl === "zh") {
+        for (const cl of t.split(/[，。；！？]/)) { const k = cnt(cl, "的"); if (k >= 3) { add(i, "de_stacking", `定语堆叠：一个分句中有 ${k} 个“的”`); break; } }
+        if (t.includes("被") && !/\b(is|are|was|were|be|been|being)\s+\w+(ed|en)\b/.test(s)) add(i, "passive", "原文不是被动结构，译文用了“被”，可能是被动翻译腔");
+        for (const se of t.split(/[。！？]/)) { const k = cnt(se, "，"); if (k >= 6 || (k >= 4 && se.length >= 60)) { add(i, "run_on", `长句一逗到底（一句中有 ${k} 个逗号）`); break; } }
+        const m = t.match(/([\u4e00-\u9fff]{2,4})（([\u4e00-\u9fff]{2,6})）/);
+        if (m && !s.includes(m[2])) add(i, "parallel_terms", `“${m[0]}”括号内并列两个译名，需择一统一`);
+      }
+      if (tl === "en") {
+        for (const se of t.split(/(?<=[.!?])\s+/)) { const k = se.split(/\s+/).filter(Boolean).length; if (k > (cfg.max_sentence_words || 45)) { add(i, "run_on", `句子过长（${k} 词），可考虑拆分`); break; } }
+      }
       const r = ratio(s, t, sl, tl);
       if (r !== null && r < (cfg.min_ratio ?? 0.45)) add(i, "too_short", `译文明显偏短（长度比 ${r.toFixed(2)}），可能漏译`);
       if (r !== null && r > (cfg.max_ratio ?? 2.2)) add(i, "too_long", `译文明显偏长（长度比 ${r.toFixed(2)}），可能增译`);
@@ -181,16 +210,24 @@
     for (const role of ["rules", "bilingual", "reader", "context"]) {
       for (const it of reviews[role] || []) {
         const i = String(it.id); if (!byId[i]) continue;
-        const r = (m[i] = m[i] || { by: [], issues: [], fixes: [] });
+        const r = (m[i] = m[i] || { by: [], issues: [], fixes: [], types: [] }), ty = typeOf(it);
+        if (!r.types.includes(ty)) r.types.push(ty);
         if (!r.by.includes(LABEL[role])) r.by.push(LABEL[role]);
-        r.issues.push(`[${LABEL[role]}/${it.category || ""}${it.severity ? "/" + it.severity : ""}] ${it.issue || ""}`);
+        r.issues.push(`[${ty}·${LABEL[role]}/${it.subtype || it.category || ""}] ${it.issue || ""}`);
         if (it.fix) r.fixes.push(`[${LABEL[role]}] ${it.fix}`);
       }
     }
     return Object.entries(m)
       .sort((a, b) => b[1].by.length - a[1].by.length || order.indexOf(a[0]) - order.indexOf(b[0]))
-      .map(([i, r]) => ({ id: i, src: byId[i].src, tgt: byId[i].tgt, by: r.by, issues: r.issues, fixes: r.fixes,
+      .map(([i, r]) => ({ id: i, src: byId[i].src, tgt: byId[i].tgt, by: r.by, types: r.types, issues: r.issues, fixes: r.fixes,
         decision: "", reason: "", final: "", term: "" }));
+  }
+
+  function typeStats(reviews) {
+    const roles = ["rules", "bilingual", "reader", "context"], st = {};
+    TYPES.forEach((t) => (st[t] = Object.fromEntries(roles.map((r) => [r, 0]))));
+    roles.forEach((r) => (reviews[r] || []).forEach((it) => st[typeOf(it)][r]++));
+    return st;
   }
 
   // ---------------- 模型调用 ----------------
@@ -246,6 +283,6 @@
     return { text, usage: { ...usage, seconds: (Date.now() - t0) / 1000, provider: role.provider, model: role.model } };
   }
 
-  const api = { nums, checkRules, segment, fill, view, chunks, parseJSON, mergeSheet, callLLM, PROVIDERS, LABEL };
+  const api = { TYPES, typeOf, typeStats, nums, checkRules, segment, fill, view, chunks, parseJSON, mergeSheet, callLLM, PROVIDERS, LABEL };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.MAT = api;
 })(typeof window !== "undefined" ? window : globalThis);

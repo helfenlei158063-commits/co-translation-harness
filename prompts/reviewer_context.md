@@ -13,7 +13,9 @@ The whole text is shown in order, grouped under "## <group>" headers (a section,
 - facts in the source that look outdated or wrong (say so; the translator will report them to the client);
 - for web pages or UI text only: labels or breadcrumbs that do not fit the page they sit on, and text split across layout boxes so the pieces no longer correspond.
 
-Return ONLY a JSON array: [{{"id": "<id>", "group": "<group>", "category": "cross_reference|term_consistency|number_date|contradiction|omission_repetition|source_fact|layout|other", "severity": "minor|major|critical", "issue": "<short>", "fix": "<suggestion>"}}]. Return [] if nothing is wrong.
+{taxonomy}
+
+Return ONLY a JSON array: [{{"id": "<id>", "type": "形式|表达|语义与术语|语境与事实|功能", "subtype": "<short>", "group": "<group>", "category": "cross_reference|term_consistency|number_date|contradiction|omission_repetition|source_fact|layout|other", "severity": "minor|major|critical", "issue": "<short>", "fix": "<suggestion>"}}]. Return [] if nothing is wrong.
 
 <text>
 {segments}

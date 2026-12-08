@@ -32,7 +32,7 @@ header p{margin:6px 0 0;color:var(--mute);max-width:80ch}
 </style>
 <header>
   <h1>多智能体协作翻译工作台</h1>
-  <p>原文分析 → 初译 → 规则检查 → 双语审校、目标读者、语境核查三个智能体并行 → 人工裁决 → 回写。智能体只负责标出问题，改不改由译者决定。填入各家模型的 API Key 即可使用，Key 只在你的浏览器里调用模型，不经过任何中间服务器。</p>
+  <p>原文分析 → 初译 → 规则检查 → 双语审校、目标读者、语境核查三个智能体并行 → 人工裁决 → 回写。所有问题按形式、表达、语义与术语、语境与事实、功能五类误译归类统计。智能体只负责标出问题，改不改由译者决定。填入各家模型的 API Key 即可使用，Key 只在你的浏览器里调用模型，不经过任何中间服务器。</p>
   <nav class="flow" id="flow"></nav>
 </header>
 
@@ -125,10 +125,21 @@ pre.log{background:var(--chip);border-radius:8px;padding:12px;max-height:320px;o
   <button class="btn" id="rerun">只重跑审校</button></div>
   <div class="stat" id="runstat"></div>
   <pre class="log" id="log">尚未运行</pre>
+  <h2 style="font-size:17px;margin-top:16px">按五类误译统计</h2>
+  <div class="scroll"><table class="tstat" id="tstat"></table></div>
+  <details class="tax"><summary>五类误译筛查清单（依据论文第 2 节）</summary><div id="taxlist"></div></details>
 </section>
 
 <!-- 4 裁决 -->
 <style>
+.tstat{border-collapse:collapse;width:100%;font-size:14px;margin-top:6px}
+.tstat th,.tstat td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:right;white-space:nowrap}
+.tstat th:first-child,.tstat td:first-child{text-align:left}
+.tstat .bar{display:inline-block;height:8px;background:var(--red);border-radius:4px;vertical-align:middle;margin-right:6px}
+.tax{margin-top:12px}.tax summary{cursor:pointer;font-weight:500}
+.tax dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px 14px;margin:10px 0 0}
+.tax dt{font-weight:700}.tax dd{margin:0;color:var(--mute)}
+.ty{display:inline-block;white-space:nowrap;font-size:12px;border:1px solid var(--red);color:var(--red);border-radius:4px;padding:0 5px;margin:2px 4px 0 0}
 .sheet{width:100%;border-collapse:collapse;font-size:14px}
 .sheet th{text-align:left;font-weight:500;color:var(--mute);border-bottom:1px solid var(--line);padding:6px}
 .sheet td{border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:top}
@@ -141,8 +152,9 @@ pre.log{background:var(--chip);border-radius:8px;padding:12px;max-height:320px;o
 <section class="card step hidden" data-step="3">
   <h2>人工裁决</h2>
   <p class="note">多个环节同时标出的排在前面。裁决选“采纳”时在“定稿译文”里写入修改后的译文；“退回”会带着问题说明交给初译智能体重译；“委托方”写入原文问题报告；需要沉淀的译名写在最后一栏（原文=>译文）。</p>
-  <div class="filters"><select id="filter"><option value="all">全部</option><option value="todo">未裁决</option><option value="done">已裁决</option></select><span class="stat" id="sheetstat"></span></div>
-  <div class="scroll"><table class="sheet stack"><thead><tr><th style="width:4%">id</th><th style="width:20%">原文</th><th style="width:20%">当前译文</th><th style="width:24%">问题与建议</th><th style="width:10%">裁决</th><th style="width:22%">理由 / 定稿译文 / 回写术语</th></tr></thead><tbody id="sheet"></tbody></table></div>
+  <div class="filters"><select id="filter"><option value="all">全部</option><option value="todo">未裁决</option><option value="done">已裁决</option></select>
+  <select id="tfilter"><option value="">全部类型</option><option>形式</option><option>表达</option><option>语义与术语</option><option>语境与事实</option><option>功能</option></select><span class="stat" id="sheetstat"></span></div>
+  <div class="scroll"><table class="sheet stack"><thead><tr><th style="width:8%">id</th><th style="width:20%">原文</th><th style="width:20%">当前译文</th><th style="width:24%">问题与建议</th><th style="width:10%">裁决</th><th style="width:22%">理由 / 定稿译文 / 回写术语</th></tr></thead><tbody id="sheet"></tbody></table></div>
   <div class="row" style="margin-top:12px"><button class="btn main" id="apply">保存裁决，生成定稿与报告</button></div>
 </section>
 
@@ -294,7 +306,7 @@ async function reviewer(role) {
   const tmpl = { bilingual: P.reviewer_bilingual, reader: P.reviewer_reader, context: P.reviewer_context }[role];
   for (const batch of MAT.chunks(MAT.view(S.segs, role, S.layout), 60000)) {
     const res = MAT.parseJSON(await ask(role, "You are a careful translation reviewer. Output JSON only.",
-      MAT.fill(tmpl, { brief: $("brief").value, tgt_lang: LANG[cfg().target_lang], segments: batch.join("\n") })));
+      MAT.fill(tmpl, { brief: $("brief").value, tgt_lang: LANG[cfg().target_lang], segments: batch.join("\n"), taxonomy: P.taxonomy })));
     res.forEach((it) => items.push({ ...it, id: String(it.id) }));
   }
   return items;
@@ -309,7 +321,7 @@ async function review() {
     else log("④ 出错：" + x.reason.message);
   }
   log(`   并行审校用时 ${((Date.now() - t0) / 1000).toFixed(1)} 秒`);
-  S.sheet = MAT.mergeSheet(S.segs, S.reviews); renderSheet();
+  S.sheet = MAT.mergeSheet(S.segs, S.reviews); renderSheet(); renderTypeStats();
   log(`⑤ 裁决表：${S.sheet.length} 条待裁决`);
   $("runstat").innerHTML = Object.entries(S.reviews).map(([k, v]) => `<span>${MAT.LABEL[k]} ${v.length}</span>`).join("") + `<span>待裁决 ${S.sheet.length}</span>`;
 }
@@ -329,8 +341,9 @@ $("rerun").onclick = async () => { $("rerun").disabled = true; try { await revie
 // ---------- 裁决 ----------
 function renderSheet() {
   const f = $("filter").value;
-  $("sheet").innerHTML = S.sheet.map((r, k) => ({ r, k })).filter(({ r }) => f === "all" || (f === "todo" ? !r.decision : !!r.decision))
-    .map(({ r, k }) => `<tr><td>${esc(r.id)}<div class="by">${esc(r.by.join("、"))}</div></td><td>${esc(r.src)}</td><td>${esc(r.tgt)}</td>
+  const tf = $("tfilter").value;
+  $("sheet").innerHTML = S.sheet.map((r, k) => ({ r, k })).filter(({ r }) => (f === "all" || (f === "todo" ? !r.decision : !!r.decision)) && (!tf || r.types.includes(tf)))
+    .map(({ r, k }) => `<tr><td>${esc(r.id)}<div>${r.types.map((t) => `<span class="ty">${esc(t)}</span>`).join("")}</div><div class="by">${esc(r.by.join("、"))}</div></td><td>${esc(r.src)}</td><td>${esc(r.tgt)}</td>
     <td><div class="iss">${esc(r.issues.join("\n"))}</div>${r.fixes.length ? `<div class="fix">${esc(r.fixes.join("\n"))}</div>` : ""}</td>
     <td><select data-k="${k}" data-f="decision">${["", "采纳", "退回", "委托方", "误报"].map((d) => `<option${d === r.decision ? " selected" : ""}>${d}</option>`).join("")}</select></td>
     <td><input data-k="${k}" data-f="reason" placeholder="理由" value="${esc(r.reason)}"><textarea data-k="${k}" data-f="final" rows="2" placeholder="定稿译文（采纳时填写）">${esc(r.final)}</textarea><input data-k="${k}" data-f="term" placeholder="回写术语：原文=>译文" value="${esc(r.term)}"></td></tr>`).join("");
@@ -342,7 +355,24 @@ function renderSheet() {
 }
 function sheetStat() { const c = {}; S.sheet.forEach((r) => (c[r.decision || "未裁决"] = (c[r.decision || "未裁决"] || 0) + 1));
   $("sheetstat").innerHTML = Object.entries(c).map(([k, v]) => `<span>${k} ${v}</span>`).join(""); }
-$("filter").onchange = renderSheet;
+$("filter").onchange = renderSheet; $("tfilter").onchange = renderSheet;
+const TAX = {
+  "形式": ["学术标记丢失、信息单元遗漏、数字与格式错误", "WEF 报告句末注号 68、69、70 在初译中全部丢失；第三章 15 个角色问题整组漏译；“总文章数：1711篇”译为 1,708"],
+  "表达": ["定语堆叠、被动翻译腔、长句一逗到底等翻译腔", "“负责任的数据使用的清晰规程”连用多个“的”；“这一转变被提出了一个根本性问题”凭空加“被”"],
+  "语义与术语": ["词义误判、上位概念丢失、术语译名偏离或并列", "Promises 译为“承诺”（应为“前景”）；“认知外包（认知卸载）”括号并列；“复试”译为 re-examination"],
+  "语境与事实": ["只有通读全篇或核对外部事实才能发现的错误", "英语部与英语系更名的时间线断裂；润色时据发布机构推断而误标数据来源；原文沿用已撤销的机构名称"],
+  "功能": ["译文不适合目标读者或媒介的使用条件", "配音稿逐项念出五个卷册数字；书名只给拼音不加说明；用 Emperor Chengzu 而不用英语观众熟悉的 the Yongle Emperor"],
+};
+$("taxlist").innerHTML = "<dl>" + Object.entries(TAX).map(([t, [d, e]]) => `<dt>${t}</dt><dd>${esc(d)}。例如：${esc(e)}。</dd>`).join("") + "</dl>";
+function renderTypeStats() {
+  const st = MAT.typeStats(S.reviews), roles = ["rules", "bilingual", "reader", "context"];
+  const tot = MAT.TYPES.reduce((a, t) => a + roles.reduce((b, r) => b + st[t][r], 0), 0) || 1;
+  $("tstat").innerHTML = `<tr><th>误译类型</th>${roles.map((r) => `<th>${MAT.LABEL[r]}</th>`).join("")}<th>合计</th><th style="text-align:left">占比</th></tr>` +
+    MAT.TYPES.map((t) => { const n = roles.reduce((b, r) => b + st[t][r], 0);
+      return `<tr><td>${t}</td>${roles.map((r) => `<td>${st[t][r]}</td>`).join("")}<td>${n}</td><td style="text-align:left"><span class="bar" style="width:${(100 * n / tot).toFixed(0)}px"></span>${(100 * n / tot).toFixed(1)}%</td></tr>`; }).join("");
+  S.typeCSV = "误译类型," + roles.map((r) => MAT.LABEL[r]).join(",") + ",合计,占比\n" + MAT.TYPES.map((t) => { const n = roles.reduce((b, r) => b + st[t][r], 0);
+    return [t, ...roles.map((r) => st[t][r]), n, (100 * n / tot).toFixed(1) + "%"].join(","); }).join("\n");
+}
 
 // ---------- 定稿与回写 ----------
 function dl(name, text, mime) {
@@ -365,8 +395,9 @@ $("apply").onclick = () => {
   D.append(dl("定稿 final.tsv", "id\tsrc\ttgt\n" + S.segs.map((v) => `${v.id}\t${v.src}\t${final[v.id]}`).join("\n")));
   D.append(dl("定稿纯文本 final.txt", S.segs.map((v) => final[v.id]).join("\n")));
   D.append(dl("委托方报告 client_report.md", "# 原文内容问题（请委托方确认）\n\n" + client.map((r) => `- 【${r.id}】${r.src}\n  问题：${r.issues[0]}\n  译者说明：${r.reason}`).join("\n")));
-  D.append(dl("裁决表 sheet.csv", "id,原文,当前译文,标出环节,问题,修改建议,裁决,理由,定稿译文,回写术语\n" +
-    S.sheet.map((r) => [r.id, r.src, r.tgt, r.by.join("、"), r.issues.join("\n"), r.fixes.join("\n"), r.decision, r.reason, r.final, r.term].map(csvq).join(",")).join("\n"), "text/csv;charset=utf-8"));
+  D.append(dl("裁决表 sheet.csv", "id,原文,当前译文,误译类型与标出环节,问题,修改建议,裁决,理由,定稿译文,回写术语\n" +
+    S.sheet.map((r) => [r.id, r.src, r.tgt, r.types.join("、") + "｜" + r.by.join("、"), r.issues.join("\n"), r.fixes.join("\n"), r.decision, r.reason, r.final, r.term].map(csvq).join(",")).join("\n"), "text/csv;charset=utf-8"));
+  if (S.typeCSV) D.append(dl("五类误译统计 type_stats.csv", S.typeCSV, "text/csv;charset=utf-8"));
   D.append(dl("术语库 termbase.csv", "src,tgt,note\n" + termbase().map((t) => [t.src, t.tgt, t.note].map(csvq).join(",")).join("\n"), "text/csv;charset=utf-8"));
   D.append(dl("裁决台账 ledger.json", JSON.stringify(S.sheet.map((r) => ({ id: r.id, decision: r.decision, reason: r.reason, flagged_by: r.by, time: new Date().toLocaleString() })), null, 1)));
   $("applystat").innerHTML = Object.entries(stat).map(([k, v]) => `<span>${k} ${v}</span>`).join("") + `<span>回写术语 ${terms.length}</span>`;
