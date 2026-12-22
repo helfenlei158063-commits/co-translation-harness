@@ -32,7 +32,7 @@
 
 ## 网页版（无需部署，打开即用）
 
-网址：https://helfenlei158063-commits.github.io/co-translation-harness/ 。填入 API Key 即可使用，Key 只在浏览器里直接调用各家模型；`docs/` 目录是网页源码（纯前端，GitHub Pages 托管）。DeepSeek、Gemini、Anthropic 可直接调用，GPT 系列建议经 OpenRouter 调用。
+网址：https://helfenlei158063-commits.github.io/co-translation-harness/ 。填入 API Key 即可使用，Key 只在浏览器里直接调用各家模型；`docs/` 目录是网页源码（纯前端，GitHub Pages 托管）。可选的接口有 DeepSeek、OpenRouter、Google Gemini、OpenAI、Anthropic Claude、通义千问、Kimi、智谱 GLM、豆包（火山方舟）、MiniMax、硅基流动、Mistral、xAI Grok，以及任意 OpenAI 兼容接口（自填地址）。DeepSeek、Gemini、Anthropic 可直接调用，GPT 系列建议经 OpenRouter 调用；个别厂商不允许浏览器直接访问时，页面会提示改用 OpenRouter 或硅基流动。
 
 ### Streamlit 版（可选）
 

@@ -238,6 +238,13 @@
     openai: { label: "OpenAI", base: "https://api.openai.com/v1", kind: "openai", key: "https://platform.openai.com/api-keys" },
     anthropic: { label: "Anthropic Claude", base: "https://api.anthropic.com", kind: "anthropic", key: "https://console.anthropic.com/settings/keys" },
     qwen: { label: "通义千问（阿里云百炼）", base: "https://dashscope.aliyuncs.com/compatible-mode/v1", kind: "openai", key: "https://bailian.console.aliyun.com/" },
+    kimi: { label: "Kimi（月之暗面）", base: "https://api.moonshot.cn/v1", kind: "openai", key: "https://platform.moonshot.cn/console/api-keys" },
+    zhipu: { label: "智谱 GLM", base: "https://open.bigmodel.cn/api/paas/v4", kind: "openai", key: "https://open.bigmodel.cn/usercenter/apikeys" },
+    doubao: { label: "豆包（火山方舟，模型名填推理接入点 ID）", base: "https://ark.cn-beijing.volces.com/api/v3", kind: "openai", key: "https://console.volcengine.com/ark" },
+    minimax: { label: "MiniMax", base: "https://api.minimax.chat/v1", kind: "openai", key: "https://platform.minimaxi.com/user-center/basic-information/interface-key" },
+    siliconflow: { label: "硅基流动 SiliconFlow（一个 Key 调用多家开源模型）", base: "https://api.siliconflow.cn/v1", kind: "openai", key: "https://cloud.siliconflow.cn/account/ak" },
+    mistral: { label: "Mistral", base: "https://api.mistral.ai/v1", kind: "openai", key: "https://console.mistral.ai/api-keys" },
+    xai: { label: "xAI Grok", base: "https://api.x.ai/v1", kind: "openai", key: "https://console.x.ai/" },
     custom: { label: "其他 OpenAI 兼容接口（自填地址）", base: "", kind: "openai", key: "" },
   };
 
