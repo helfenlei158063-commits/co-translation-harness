@@ -23,10 +23,10 @@
 
 | 角色 | 汉译英预设 `zh2en` | 英译汉预设 `en2zh` | 国内直连预设 `domestic` | 选择理由 |
 |---|---|---|---|---|
-| ② 初译 | Gemini 4 Argon | GPT-6.1 Sol | 通义千问 qwen3.8-max | 沿用项目中效果较好的初译模型 |
+| ② 初译 | Gemini 4 Argon | GPT-6.1 Sol | 通义千问 qwen4-max | 沿用项目中效果较好的初译模型 |
 | ④ 双语审校 | DeepSeek-V4-Pro | Gemini 4 Argon | DeepSeek-V4-Pro | 与初译异源；DeepSeek 中文理解强、价格低 |
 | ④ 目标读者 | GPT-6.1 Sol | DeepSeek-V4-Pro | DeepSeek-Flash | 读者角色用目标语能力强的模型，且不同于前两者 |
-| ④ 语境核查 | DeepSeek-Flash | DeepSeek-Flash | qwen3.8-max | 100 万词元上下文，整站一次读入，单价低 |
+| ④ 语境核查 | DeepSeek-Flash | DeepSeek-Flash | qwen4-max | 100 万词元上下文，整站一次读入，单价低 |
 
 换模型只改 `config.toml` 或项目里的 `project.toml`（`[roles.reader]` 等可覆盖预设）。若审校角色与初译同一厂商，程序会提醒。
 

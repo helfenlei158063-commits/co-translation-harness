@@ -300,8 +300,8 @@
   const TARGETS = { norm: "规范优先：贴近原文，严守既定译名和表述口径", natural: "自然优先：符合译入语读者的阅读习惯",
     concise: "简洁口语：适合字幕、配音和界面短句", localize: "本地化改写：可调整结构和表达，以传播效果为准" };
   const M = { dsf: ["deepseek", "deepseek-flash"], dsp: ["deepseek", "deepseek-v4-pro"], gem: ["gemini", "gemini-4-argon"],
-    gpt: ["openrouter", "openai/gpt-6.1-sol"], qwen: ["qwen", "qwen3.8-max"] };
-  const OR = { "deepseek-flash": "deepseek/deepseek-v4-flash", "deepseek-v4-pro": "deepseek/deepseek-v4-pro", "gemini-4-argon": "google/gemini-4-argon", "qwen3.8-max": "qwen/qwen3.8-max" };
+    gpt: ["openrouter", "openai/gpt-6.1-sol"], qwen: ["qwen", "qwen4-max"], cla: ["anthropic", "claude-sonnet-5-5"] };
+  const OR = { "deepseek-flash": "deepseek/deepseek-v4-flash", "deepseek-v4-pro": "deepseek/deepseek-v4-pro", "gemini-4-argon": "google/gemini-4-argon", "qwen4-max": "qwen/qwen4-max" };
   const WHY = {
     gem_tr: "改动克制，按术语表套用译名时较少连带改写其他句子，适合规范优先的文本",
     gpt_tr: "善于按说明重组句式，语篇衔接和译入语表达较强，适合自然优先或需要改写的文本",
@@ -309,6 +309,7 @@
     qwen_tr: "中文表达自然，适合面向中文读者的改写",
     bi: "和初译来自不同厂商，避免同源模型的盲点前后互相掩盖",
     rd: "只读译文、模拟目标读者，选第三家厂商，和初译、双语审校都不同源",
+    cla_rd: "英文写作能力强，只读译文、模拟英语读者检查是否自然；和初译、双语审校分属三家厂商",
     ctx: "上下文长、单价低，可一次通读全文核查前后一致",
     an: "原文分析和起草任务简报，任务简单，选低价模型即可",
   };
@@ -320,12 +321,12 @@
     if (zh2en) { [tr, trWhy] = free ? ["gpt", "gpt_tr"] : ["gem", "gem_tr"]; }
     else { [tr, trWhy] = free ? ["qwen", "qwen_tr"] : ["dsp", "dsp_tr"]; }
     const bi = tr === "gem" ? "dsp" : "gem";
-    const rd = zh2en ? (tr === "gpt" ? "dsp" : "gpt") : (tr === "qwen" ? "dsp" : "qwen");
-    const pick = { analyst: ["dsf", "an"], translator: [tr, trWhy], bilingual: [bi, "bi"], reader: [rd, "rd"], context: ["dsf", "ctx"] };
+    const rd = zh2en ? (tr === "gpt" ? "cla" : "gpt") : (tr === "qwen" ? "dsp" : "qwen");
+    const pick = { analyst: ["dsf", "an"], translator: [tr, trWhy], bilingual: [bi, "bi"], reader: [rd, rd === "cla" ? "cla_rd" : "rd"], context: ["dsf", "ctx"] };
     const roles = {}, why = {};
     for (const [r, [k, w]] of Object.entries(pick)) {
       let [p, m] = M[k];
-      if (info.keys === "openrouter") { m = p === "openrouter" ? m : OR[m] || m; p = "openrouter"; }
+      if (info.keys === "openrouter") { if (p !== "openrouter" && !OR[m]) [p, m] = M.dsp; m = p === "openrouter" ? m : OR[m]; p = "openrouter"; }
       if (info.keys === "deepseek") { [p, m] = r === "translator" || r === "bilingual" ? M.dsp : M.dsf; }
       roles[r] = { provider: p, model: m, temperature: r === "translator" ? (free ? 0.4 : 0.2) : 0.1 };
       why[r] = WHY[w];

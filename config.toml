@@ -73,10 +73,10 @@ context    = { provider = "deepseek", model = "deepseek-flash",  temperature = 0
 analyst    = { provider = "deepseek", model = "deepseek-flash",  temperature = 0.2 }
 
 [presets.domestic]        # 只用国内可直连的服务（汉译英、英译汉均可）
-translator = { provider = "qwen",     model = "qwen3.8-max",     temperature = 0.3 }
+translator = { provider = "qwen",     model = "qwen4-max",     temperature = 0.3 }
 bilingual  = { provider = "deepseek", model = "deepseek-v4-pro", temperature = 0 }
 reader     = { provider = "deepseek", model = "deepseek-flash",  temperature = 0.2 }
-context    = { provider = "qwen",     model = "qwen3.8-max",     temperature = 0 }
+context    = { provider = "qwen",     model = "qwen4-max",     temperature = 0 }
 analyst    = { provider = "deepseek", model = "deepseek-flash",  temperature = 0.2 }
 
 [run]
