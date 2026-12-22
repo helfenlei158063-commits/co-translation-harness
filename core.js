@@ -238,6 +238,13 @@
     openai: { label: "OpenAI", base: "https://api.openai.com/v1", kind: "openai", key: "https://platform.openai.com/api-keys" },
     anthropic: { label: "Anthropic Claude", base: "https://api.anthropic.com", kind: "anthropic", key: "https://console.anthropic.com/settings/keys" },
     qwen: { label: "通义千问（阿里云百炼）", base: "https://dashscope.aliyuncs.com/compatible-mode/v1", kind: "openai", key: "https://bailian.console.aliyun.com/" },
+    kimi: { label: "Kimi（月之暗面）", base: "https://api.moonshot.cn/v1", kind: "openai", key: "https://platform.moonshot.cn/console/api-keys" },
+    zhipu: { label: "智谱 GLM", base: "https://open.bigmodel.cn/api/paas/v4", kind: "openai", key: "https://open.bigmodel.cn/usercenter/apikeys" },
+    doubao: { label: "豆包（火山方舟，模型名填推理接入点 ID）", base: "https://ark.cn-beijing.volces.com/api/v3", kind: "openai", key: "https://console.volcengine.com/ark" },
+    minimax: { label: "MiniMax", base: "https://api.minimax.chat/v1", kind: "openai", key: "https://platform.minimaxi.com/user-center/basic-information/interface-key" },
+    siliconflow: { label: "硅基流动 SiliconFlow（一个 Key 调用多家开源模型）", base: "https://api.siliconflow.cn/v1", kind: "openai", key: "https://cloud.siliconflow.cn/account/ak" },
+    mistral: { label: "Mistral", base: "https://api.mistral.ai/v1", kind: "openai", key: "https://console.mistral.ai/api-keys" },
+    xai: { label: "xAI Grok", base: "https://api.x.ai/v1", kind: "openai", key: "https://console.x.ai/" },
     custom: { label: "其他 OpenAI 兼容接口（自填地址）", base: "", kind: "openai", key: "" },
   };
 
@@ -283,6 +290,93 @@
     return { text, usage: { ...usage, seconds: (Date.now() - t0) / 1000, provider: role.provider, model: role.model } };
   }
 
-  const api = { TYPES, typeOf, typeStats, nums, checkRules, segment, fill, view, chunks, parseJSON, mergeSheet, callLLM, PROVIDERS, LABEL };
+
+  // ---------------- 按文本信息推荐模型 ----------------
+  // 经验规则：依据术语表实验（Gemini 改动克制、ChatGPT 善于按说明重组句式、Kimi 自由重译时改写幅度大、
+  // DeepSeek 上下文长且单价低）和项目实践。推荐只是起点，模型名请以各厂商当前列表为准。
+  const GENRES = { political: "时政文献与官方文件", academic: "学术论文与研究报告", news: "新闻报道", literary: "文学与典籍",
+    marketing: "宣传与营销文案", av: "字幕与配音", web: "网页与软件界面", legal: "法律与合同", tech: "技术说明与操作手册", general: "其他通用文本" };
+  const STYLES = { formal: "正式庄重", plain: "平实说明", colloquial: "口语生动", literary: "文学修辞" };
+  const TARGETS = { norm: "规范优先：贴近原文，严守既定译名和表述口径", natural: "自然优先：符合译入语读者的阅读习惯",
+    concise: "简洁口语：适合字幕、配音和界面短句", localize: "本地化改写：可调整结构和表达，以传播效果为准" };
+  const M = { dsf: ["deepseek", "deepseek-flash"], dsp: ["deepseek", "deepseek-v4-pro"], gem: ["gemini", "gemini-4-argon"],
+    gpt: ["openrouter", "openai/gpt-6.1-sol"], qwen: ["qwen", "qwen4-max"], cla: ["anthropic", "claude-sonnet-5-5"] };
+  const OR = { "deepseek-flash": "deepseek/deepseek-v4-flash", "deepseek-v4-pro": "deepseek/deepseek-v4-pro", "gemini-4-argon": "google/gemini-4-argon", "qwen4-max": "qwen/qwen4-max" };
+  const WHY = {
+    gem_tr: "改动克制，按术语表套用译名时较少连带改写其他句子，适合规范优先的文本",
+    gpt_tr: "善于按说明重组句式，语篇衔接和译入语表达较强，适合自然优先或需要改写的文本",
+    dsp_tr: "中文表达规范，长文本单价低",
+    qwen_tr: "中文表达自然，适合面向中文读者的改写",
+    bi: "和初译来自不同厂商，避免同源模型的盲点前后互相掩盖",
+    rd: "只读译文、模拟目标读者，选第三家厂商，和初译、双语审校都不同源",
+    cla_rd: "英文写作能力强，只读译文、模拟英语读者检查是否自然；和初译、双语审校分属三家厂商",
+    ctx: "上下文长、单价低，可一次通读全文核查前后一致",
+    an: "原文分析和起草任务简报，任务简单，选低价模型即可",
+  };
+
+  function recommend(info) {
+    const zh2en = info.dir !== "en2zh";
+    const free = ["natural", "localize", "concise"].includes(info.target) || ["literary", "marketing", "av", "news"].includes(info.genre);
+    let tr, trWhy;
+    if (zh2en) { [tr, trWhy] = free ? ["gpt", "gpt_tr"] : ["gem", "gem_tr"]; }
+    else { [tr, trWhy] = free ? ["qwen", "qwen_tr"] : ["dsp", "dsp_tr"]; }
+    const bi = tr === "gem" ? "dsp" : "gem";
+    const rd = zh2en ? (tr === "gpt" ? "cla" : "gpt") : (tr === "qwen" ? "dsp" : "qwen");
+    const pick = { analyst: ["dsf", "an"], translator: [tr, trWhy], bilingual: [bi, "bi"], reader: [rd, rd === "cla" ? "cla_rd" : "rd"], context: ["dsf", "ctx"] };
+    const roles = {}, why = {};
+    for (const [r, [k, w]] of Object.entries(pick)) {
+      let [p, m] = M[k];
+      if (info.keys === "openrouter") { if (p !== "openrouter" && !OR[m]) [p, m] = M.dsp; m = p === "openrouter" ? m : OR[m]; p = "openrouter"; }
+      if (info.keys === "deepseek") { [p, m] = r === "translator" || r === "bilingual" ? M.dsp : M.dsf; }
+      roles[r] = { provider: p, model: m, temperature: r === "translator" ? (free ? 0.4 : 0.2) : 0.1 };
+      why[r] = WHY[w];
+    }
+    const notes = [];
+    if (info.keys === "deepseek") notes.push("只用一家厂商时，初译和审校同源，同一模型的盲点可能互相掩盖，人工裁决时要格外留意双语审校没有标出的段落。");
+    if (info.termbase === "strict") {
+      notes.push("有必须严格执行的术语表：回写术语时要求模型只替换术语并逐条列出改动，不要让它借机重译全文。");
+      notes.push("术语表中来自整句意译或改变句子关系的条目，先单独标注，交译者人工处理，不纳入模型的自动替换。");
+      if (free) notes.push("译入语风格偏自然，和术语规范之间容易冲突：可先由改动克制的模型套用术语，再把术语嵌入生硬的段落交给擅长重组句式的模型润色，并要求它不得改动已确认的术语。");
+    }
+    if (info.length === "long") notes.push("篇幅较长：语境核查一次读入全文，初译和审校按批次运行，注意查看各批次之间的译名是否一致。");
+    if (info.genre === "av") notes.push("字幕与配音：第 2 步已打开每段长度上限，请按画面时长核改。");
+    const step2 = { ttype: info.genre === "av" ? "av" : info.genre === "web" ? "web" : "general", sl: zh2en ? "zh" : "en", tl: zh2en ? "en" : "zh",
+      seg: ["political", "literary", "academic"].includes(info.genre) ? "para" : "sent" };
+    const brief = [`文本类型：${GENRES[info.genre] || ""}`, `原文文风：${STYLES[info.style] || ""}`, `译入语风格：${TARGETS[info.target] || ""}`,
+      `术语要求：${{ strict: "有核定术语表，必须严格执行", ref: "有术语表，供参考", none: "暂无术语表" }[info.termbase] || ""}`].join("\n");
+    return { roles, why, notes, step2, brief };
+  }
+
+  function inferInfo(text) {
+    const t = String(text || ""), cjk = (t.match(/[\u4e00-\u9fff]/g) || []).length, lat = (t.match(/[A-Za-z]+/g) || []).length;
+    const zh = cjk > lat * 1.5, why = [];
+    const has = (re) => (t.match(re) || []).length;
+    const lines = t.split(/\n+/).filter((x) => x.trim()), avgLine = lines.length ? t.replace(/\n/g, "").length / lines.length : 0;
+    let genre = "general";
+    const tests = [
+      ["av", has(/\d{1,2}:\d{2}:\d{2}|-->|【画外音】|旁白|解说/g) >= 2 || (lines.length > 15 && avgLine < (zh ? 22 : 45)), "有时间码、旁白标记或大量短行"],
+      ["political", has(/习近平|中国共产党|党中央|总书记|新时代|中国式现代化|社会主义|人民代表大会|国务院|Communist Party|CPC|socialism/g) >= 2, "出现党政文献的常用表述"],
+      ["legal", has(/甲方|乙方|本合同|本协议|条款|违约|shall|hereby|herein|Article \d/g) >= 2, "出现合同条款用语"],
+      ["web", has(/首页|联系我们|关于我们|版权所有|登录|注册|Home|Contact us|About us|Sign in|©/g) >= 2, "出现网站导航和界面用语"],
+      ["academic", has(/摘要|关键词|参考文献|研究表明|本文|Abstract|Keywords|et al\.|In this study/g) >= 2, "出现论文的结构用语"],
+      ["news", has(/记者|日电|据.{0,10}报道|新华社|reported|according to|said on/g) >= 2, "出现新闻报道的消息来源用语"],
+      ["marketing", has(/立即|限时|优惠|全新|！|Buy now|exclusive|limited|discover/gi) >= 3, "出现宣传促销用语"],
+      ["tech", has(/安装|步骤|配置|参数|点击|设置|install|click|settings|configure|step \d/gi) >= 3, "出现操作说明用语"],
+      ["literary", has(/曰|兮|之乎|“[^”]{2,40}”他|她说|poem|chapter/g) >= 3, "出现文学或古典表述"],
+    ];
+    for (const [g, ok, w] of tests) if (ok) { genre = g; why.push(w); break; }
+    if (genre === "general") why.push("没有明显的体裁特征，按通用文本处理");
+    const sents = t.split(zh ? /[。！？!?]/ : /[.!?]\s/).filter((x) => x.trim()), avgS = sents.length ? t.length / sents.length : 0;
+    let style = "plain";
+    if (["political", "legal"].includes(genre) || avgS > (zh ? 60 : 160)) style = "formal";
+    else if (genre === "literary") style = "literary";
+    else if (["av", "marketing"].includes(genre) || has(/吧|呢|啊|咱|！|gonna|you'll/g) >= 3) style = "colloquial";
+    const target = { political: "norm", legal: "norm", academic: "norm", tech: "norm", av: "concise", marketing: "localize", web: "localize" }[genre] || "natural";
+    const size = zh ? cjk : lat, length = size > (zh ? 30000 : 20000) ? "long" : size > (zh ? 3000 : 2000) ? "mid" : "short";
+    why.push(`平均句长约 ${Math.round(avgS)} 字符，判为“${STYLES[style]}”`);
+    return { info: { dir: zh ? "zh2en" : "en2zh", genre, style, target, length }, why };
+  }
+
+  const api = { TYPES, typeOf, typeStats, nums, checkRules, segment, fill, view, chunks, parseJSON, mergeSheet, callLLM, PROVIDERS, LABEL, recommend, inferInfo, GENRES, STYLES, TARGETS };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.MAT = api;
 })(typeof window !== "undefined" ? window : globalThis);
