@@ -82,11 +82,7 @@ ul.recon{margin:8px 0 0;padding-left:1.2em;font-size:14px}
     <span class="note" id="recoinfo">尚未填写，当前为默认预设。</span>
   </div>
   <div class="row">
-    <label>使用方式<select id="mode">
-      <option value="mine">我的项目</option>
-      <option value="documentary">演示一：纪录片解说词（通用文本，无需 API Key）</option>
-      <option value="website">演示二：学院网站英文版（网页本地化，无需 API Key）</option>
-    </select></label>
+    <select id="mode" class="hidden"><option value="mine">我的项目</option></select>
     <label>预设配置<select id="preset">
       <option value="zh2en">推荐：汉译英，三家异源</option>
       <option value="en2zh">推荐：英译汉，三家异源</option>
@@ -492,19 +488,6 @@ $("apply").onclick = () => {
 $("redo").onclick = async () => {
   go(2); $("log").textContent = "";
   try { await translate(Object.keys(S.applied.redo), S.applied.redo); await review(); go(3); } catch (e) { log("出错：" + e.message); }
-};
-
-// ---------- 演示 ----------
-$("mode").onchange = async () => {
-  const m = $("mode").value; S.reviews = {}; S.sheet = []; renderSheet(); $("log").textContent = "尚未运行";
-  if (m === "mine") { S.demo = null; $("srcbox").classList.remove("hidden"); $("demoinfo").textContent = ""; buildSegs(); return; }
-  const d = await (await fetch(`data/demo_${m}.json`)).json();
-  S.demo = d; S.segs = d.segments.map((v) => ({ ...v })); S.layout = d.layout || [];
-  $("brief").value = d.brief; $("terms").value = d.termbase.map((t) => `${t.src},${t.tgt},${t.note || ""}`).join("\n");
-  $("srcbox").classList.add("hidden");
-  $("demoinfo").textContent = (m === "documentary" ? "演示一：《永乐大典》纪录片解说词 7 段，GPT-6.1 Sol 初译；双语审校与目标观众两个智能体的意见" :
-    "演示二：北京师范大学外国语言文学学院英文站 563 条终稿；三个审校智能体的意见") + "为论文盲测时保存的输出，回放时不调用 API。请到第 3 步运行。";
-  go(1);
 };
 
 // ---------- 启动 ----------
